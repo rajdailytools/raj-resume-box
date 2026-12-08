@@ -1,0 +1,6 @@
+{
+  "name": "RajResumeBox",
+  "description": "Build professional resumes, CVs, cover letters, and career documents with 18 free, privacy-focused online tools from the RajToolBox Network.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
