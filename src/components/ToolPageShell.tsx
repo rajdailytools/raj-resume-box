@@ -7,6 +7,8 @@ import { getCategoryBySlug } from '../data/categories';
 import { useSeo } from '../hooks/useSeo';
 import { ToolCard } from './ToolCard';
 import { ToolIcon } from './ToolIcon';
+import { AdsterraBanner300x250 } from './ads/AdsterraBanner300x250';
+import { AdsterraBanner320x50 } from './ads/AdsterraBanner320x50';
 
 interface ToolPageShellProps {
   tool: ToolMeta;
@@ -139,27 +141,34 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
           </section>
         </div>
 
-        {/* Benefits and Features */}
-        <section className="rounded-xl bg-white dark:bg-[#151F33] border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-[#172033] dark:text-[#F8FAFC]">
-            Key Benefits &amp; Features
-          </h2>
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-            {tool.benefits.map((benefit) => (
-              <div
-                key={benefit}
-                className="flex items-start gap-3 p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#0B1220]/70 border border-slate-200/80 dark:border-slate-800"
-              >
-                <span className="w-5 h-5 rounded-md bg-[#6D4AFF]/12 dark:bg-[#6D4AFF]/25 text-[#6D4AFF] dark:text-[#A78BFA] flex items-center justify-center shrink-0 mt-0.5">
-                  <Check className="w-3.5 h-3.5" />
-                </span>
-                <p className="text-sm text-[#172033] dark:text-slate-200 leading-relaxed">
-                  {benefit}
-                </p>
-              </div>
-            ))}
+        {/* Benefits and Features + Sidebar Advertisement (strictly below tool workspace) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <section className="lg:col-span-8 rounded-xl bg-white dark:bg-[#151F33] border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-[#172033] dark:text-[#F8FAFC]">
+              Key Benefits &amp; Features
+            </h2>
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {tool.benefits.map((benefit) => (
+                <div
+                  key={benefit}
+                  className="flex items-start gap-3 p-4 rounded-lg bg-[#F8FAFC] dark:bg-[#0B1220]/70 border border-slate-200/80 dark:border-slate-800"
+                >
+                  <span className="w-5 h-5 rounded-md bg-[#6D4AFF]/12 dark:bg-[#6D4AFF]/25 text-[#6D4AFF] dark:text-[#A78BFA] flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3.5 h-3.5" />
+                  </span>
+                  <p className="text-sm text-[#172033] dark:text-slate-200 leading-relaxed">
+                    {benefit}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <div className="lg:col-span-4 flex flex-col items-center justify-center lg:pt-2">
+            <AdsterraBanner300x250 placementId={`tool-${tool.slug}-sidebar`} />
+            <AdsterraBanner320x50 placementId={`tool-${tool.slug}-mobile`} className="mt-6" />
           </div>
-        </section>
+        </div>
 
         {/* FAQs */}
         <section className="rounded-xl bg-white dark:bg-[#151F33] border border-slate-200/90 dark:border-slate-800 p-6 sm:p-8">

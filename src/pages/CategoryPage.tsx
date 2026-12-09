@@ -4,6 +4,7 @@ import { CATEGORIES, getCategoryBySlug } from '../data/categories';
 import { getToolsByCategory } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
+import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
 import { useSeo } from '../hooks/useSeo';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -77,7 +78,11 @@ export function CategoryPage() {
           ))}
         </div>
 
-        <div className="mt-14 pt-10 border-t border-slate-200 dark:border-slate-800">
+        <div className="mt-12 no-print">
+          <AdsterraBanner300x250 placementId={`category-${category.slug}-content`} />
+        </div>
+
+        <div className="mt-12 pt-10 border-t border-slate-200 dark:border-slate-800">
           <h2 className="text-lg font-bold text-[#172033] dark:text-[#F8FAFC] mb-4">
             Explore Other Categories
           </h2>

@@ -15,6 +15,8 @@ import { CATEGORIES } from '../data/categories';
 import { getPopularTools, getToolsByCategory, searchTools, TOOLS } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
 import { ToolIcon } from '../components/ToolIcon';
+import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
+import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
 import { useSeo } from '../hooks/useSeo';
 
 const HERO_IMAGE = '/src/assets/images/career_editorial_banner_1796701785638.jpg';
@@ -399,6 +401,12 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Advertisement Placement (Between Categories & Why Choose) */}
+      <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 pt-10 no-print">
+        <AdsterraBanner300x250 placementId="home-mid-content" />
+        <AdsterraBanner320x50 placementId="home-mobile-banner" className="mt-6" />
+      </div>
 
       {/* Why Choose RajResumeBox */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
