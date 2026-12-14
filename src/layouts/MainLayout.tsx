@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { SearchModal } from '../components/SearchModal';
+import { MonetagAds } from '../components/ads/MonetagAds';
 import { useTheme } from '../hooks/useTheme';
 
 export function MainLayout() {
@@ -26,6 +27,7 @@ export function MainLayout() {
       </main>
       <Footer />
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      <MonetagAds />
     </div>
   );
 }
