@@ -4,6 +4,7 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { SearchModal } from '../components/SearchModal';
 import { MonetagAds } from '../components/ads/MonetagAds';
+import { HilltopAds } from '../components/ads/HilltopAds';
 import { useTheme } from '../hooks/useTheme';
 
 export function MainLayout() {
@@ -28,6 +29,7 @@ export function MainLayout() {
       <Footer />
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
       <MonetagAds />
+      <HilltopAds />
     </div>
   );
 }
