@@ -2,10 +2,11 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ChevronDown, ChevronRight, Heart, ShieldCheck } from 'lucide-react';
 import type { ToolMeta } from '../data/tools';
-import { getRelatedTools, getToolsByCategory, TOOLS } from '../data/tools';
+import { getRelatedTools, TOOLS } from '../data/tools';
 import { CATEGORIES, getCategoryBySlug } from '../data/categories';
 import { useFavorites } from '../hooks/useFavorites';
 import { useSeo } from '../hooks/useSeo';
+import { CircularCategoryItem } from './CircularCategoryItem';
 import { ToolCard } from './ToolCard';
 import { ToolIcon } from './ToolIcon';
 import { AdsterraBanner300x250 } from './ads/AdsterraBanner300x250';
@@ -237,7 +238,7 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
         {/* Related Tools */}
         {relatedTools.length > 0 && (
           <section>
-            <div className="flex items-center justify-between gap-4 mb-5">
+            <div className="flex items-center justify-between gap-4 mb-7">
               <h2 className="text-xl font-extrabold text-[#1E1B4B] dark:text-white">
                 Related Career Tools
               </h2>
@@ -248,17 +249,17 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
                 Explore all {TOOLS.length} tools
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {relatedTools.map((rel) => (
-                <ToolCard key={rel.slug} tool={rel} showCategory />
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-9 sm:gap-x-6 sm:gap-y-10 justify-items-center">
+              {relatedTools.map((rel, idx) => (
+                <ToolCard key={rel.slug} tool={rel} showCategory index={idx} />
               ))}
             </div>
           </section>
         )}
 
-        {/* Related Categories */}
+        {/* Related Categories (Circular 3D Badges) */}
         <section>
-          <div className="flex items-center justify-between gap-4 mb-4">
+          <div className="flex items-center justify-between gap-4 mb-6">
             <h2 className="text-lg font-extrabold text-[#1E1B4B] dark:text-white">
               Browse Related Categories
             </h2>
@@ -269,29 +270,17 @@ export function ToolPageShell({ tool, children }: ToolPageShellProps) {
               All 15 categories
             </Link>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {relatedCategories.map((cat) => {
-              const count = getToolsByCategory(cat.slug).length;
-              return (
-                <Link
-                  key={cat.slug}
-                  to={`/category/${cat.slug}`}
-                  className="flex flex-col items-center text-center p-3.5 rounded-2xl bg-white dark:bg-[#191638] border border-violet-100 dark:border-violet-800/60 hover:border-[#A78BFA] transition-all"
-                >
-                  <span
-                    className={`w-10 h-10 rounded-full bg-gradient-to-br ${cat.gradient} text-white flex items-center justify-center shadow-sm`}
-                  >
-                    <ToolIcon name={cat.icon} className="w-5 h-5" />
-                  </span>
-                  <span className="mt-2 text-xs font-bold text-[#1E1B4B] dark:text-white line-clamp-1">
-                    {cat.shortName}
-                  </span>
-                  <span className="text-[11px] text-[#64748B] tabular-nums">
-                    {count} {count === 1 ? 'Tool' : 'Tools'}
-                  </span>
-                </Link>
-              );
-            })}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-8 justify-items-center">
+            {relatedCategories.map((cat, idx) => (
+              <CircularCategoryItem
+                key={cat.slug}
+                category={cat}
+                index={idx}
+                size="sm"
+                showDescription={false}
+                showCount
+              />
+            ))}
           </div>
         </section>
 

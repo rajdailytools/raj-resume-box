@@ -5,6 +5,7 @@ export interface ToolCategory {
   navLabel: string;
   description: string;
   longDescription: string;
+  keywords: string[];
   icon: string;
   gradient: string;
   glowColor: string;
@@ -19,9 +20,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Resume Builder',
     navLabel: 'Resume Builder',
     description:
-      'Build tailored resumes for general roles, freshers, interns, and experienced professionals with live preview and PDF export.',
+      'Build resumes for freshers, interns, and experienced professionals with live preview.',
     longDescription:
       'Create clean, structured, recruiter-friendly resumes directly in your browser. Choose layouts suited to your career stage, customize sections live, and export print-ready PDF documents with complete privacy.',
+    keywords: ['resume', 'builder', 'fresher', 'internship', 'experienced', 'pdf', 'job'],
     icon: 'FileText',
     gradient: 'from-[#6D28D9] via-[#7C3AED] to-[#A78BFA]',
     glowColor: 'rgba(109, 40, 217, 0.35)',
@@ -35,9 +37,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'CV Maker',
     navLabel: 'CV Builder',
     description:
-      'Compose detailed Curriculum Vitae documents and scholarly academic CVs with publications, teaching history, and credentials.',
+      'Compose detailed Curriculum Vitae and academic CVs with publications and credentials.',
     longDescription:
       'Design comprehensive multi-section Curriculum Vitae documents suited for international applications, fellowships, faculty roles, and research positions directly inside your browser.',
+    keywords: ['cv', 'curriculum vitae', 'academic', 'phd', 'research', 'publications', 'faculty'],
     icon: 'BookOpen',
     gradient: 'from-[#EC4899] via-[#DB2777] to-[#BE185D]',
     glowColor: 'rgba(219, 39, 119, 0.32)',
@@ -51,9 +54,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Templates',
     navLabel: 'Templates',
     description:
-      'Preview and customize clean executive, classic editorial, modern split, and minimalist resume layouts in real time.',
+      'Customize executive, classic, modern split, and minimalist resume layouts live.',
     longDescription:
       'Explore flexible resume layout styles, adjust typography, spacing, and accent colors live, and download a formatted PDF that reflects your chosen visual hierarchy.',
+    keywords: ['templates', 'layouts', 'design', 'modern', 'minimalist', 'executive', 'customizer'],
     icon: 'Layers',
     gradient: 'from-[#7C3AED] via-[#6D28D9] to-[#4C1D95]',
     glowColor: 'rgba(124, 58, 237, 0.35)',
@@ -67,9 +71,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Cover Letters',
     navLabel: 'Cover Letter',
     description:
-      'Generate, format, and polish targeted cover letters and formal job application letters tailored to each opening.',
+      'Generate, format, and polish tailored cover letters and formal application letters.',
     longDescription:
       'Structure persuasive cover letters, style existing drafts into clean business letterhead layouts, and prepare formal employment application letters with enclosure checklists.',
+    keywords: ['cover letter', 'application letter', 'letterhead', 'formatter', 'hiring manager'],
     icon: 'Mail',
     gradient: 'from-[#FB923C] via-[#F97316] to-[#EA580C]',
     glowColor: 'rgba(249, 115, 22, 0.35)',
@@ -83,9 +88,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Resume Writing',
     navLabel: 'Writing Tools',
     description:
-      'Write concise resume summaries, impact-driven experience bullets, and polished professional biographies for any role.',
+      'Write concise summaries, impact-driven experience bullets, and professional bios.',
     longDescription:
       'Turn raw career notes into crisp, recruiter-readable statements with focused writing tools for summaries, quantified achievement bullets, and professional biographies.',
+    keywords: ['writing', 'summary', 'work experience', 'bullets', 'bio', 'action verbs'],
     icon: 'PenTool',
     gradient: 'from-[#0EA5E9] via-[#2563EB] to-[#1D4ED8]',
     glowColor: 'rgba(37, 99, 235, 0.32)',
@@ -99,9 +105,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Formatting',
     navLabel: 'Formatting',
     description:
-      'Structure your resume in chronological, functional, hybrid, or academic formats with clean section hierarchy and spacing.',
+      'Structure resumes in chronological, hybrid, functional, or academic formats.',
     longDescription:
       'Choose the right resume structure for your career path—whether showcasing steady growth, transferable skills, or scholarly credentials—with instant formatted previews.',
+    keywords: ['format', 'chronological', 'functional', 'hybrid', 'structure', 'sections', 'outline'],
     icon: 'LayoutGrid',
     gradient: 'from-[#8B5CF6] via-[#6D28D9] to-[#5B21B6]',
     glowColor: 'rgba(139, 92, 246, 0.34)',
@@ -115,9 +122,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Resume Checker',
     navLabel: 'Checker',
     description:
-      'Audit resume structure, readability, length, weak phrasing, and bullet clarity locally inside your browser.',
+      'Audit structure, readability, length, weak phrasing, and bullet clarity locally.',
     longDescription:
       'Review essential resume quality signals—from contact header completeness and word balance to action verbs and quantified achievements—with complete privacy.',
+    keywords: ['checker', 'analyzer', 'audit', 'review', 'readability', 'weak phrases', 'score'],
     icon: 'FileCheck2',
     gradient: 'from-[#10B981] via-[#059669] to-[#047857]',
     glowColor: 'rgba(5, 150, 105, 0.32)',
@@ -131,9 +139,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'ATS Tools',
     navLabel: 'ATS Tools',
     description:
-      'Check formatting best practices and compare resume keywords against any job description locally with transparent checks.',
+      'Check formatting best practices and compare keywords against job descriptions.',
     longDescription:
       'Evaluate heading structure, plain-text parseability, and literal job-description keyword coverage before applying—with honest guidance and zero server uploads.',
+    keywords: ['ats', 'keywords', 'optimizer', 'job description', 'match', 'compatibility'],
     icon: 'ScanSearch',
     gradient: 'from-[#6366F1] via-[#4F46E5] to-[#4338CA]',
     glowColor: 'rgba(79, 70, 229, 0.34)',
@@ -147,9 +156,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Skills Tools',
     navLabel: 'Skills Tools',
     description:
-      'Discover role-specific skills, match your capabilities to job postings, and craft measurable work experience bullets.',
+      'Discover role-specific skills and match capabilities against job postings.',
     longDescription:
       'Identify the most relevant technical, tool-based, and workplace skills for your target career track and translate daily duties into clear accomplishment bullets.',
+    keywords: ['skills', 'matcher', 'hard skills', 'soft skills', 'competencies', 'gap analysis'],
     icon: 'Wrench',
     gradient: 'from-[#F59E0B] via-[#F97316] to-[#C2410C]',
     glowColor: 'rgba(245, 158, 11, 0.34)',
@@ -163,9 +173,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Objectives',
     navLabel: 'Objectives',
     description:
-      'Generate employer-focused resume objectives and industry-specific career goals for students, freshers, and switchers.',
+      'Generate employer-focused objectives and goals across 12+ industries.',
     longDescription:
       'Craft concise, tailored top-of-page career objectives aligned to your target role, industry domain, and core strengths without generic filler.',
+    keywords: ['objective', 'career goal', 'fresher objective', 'summary', 'switcher', 'student'],
     icon: 'Target',
     gradient: 'from-[#E11D48] via-[#F43F5E] to-[#FB7185]',
     glowColor: 'rgba(225, 29, 72, 0.3)',
@@ -179,9 +190,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Job Tools',
     navLabel: 'Job Tools',
     description:
-      'Prepare job application emails, post-interview thank-you messages, and formal recommendation or reference letters.',
+      'Prepare application emails, thank-you notes, and formal reference letters.',
     longDescription:
       'Streamline every email and correspondence step in your job search—from initial application outreach to follow-ups and endorsement letters.',
+    keywords: ['job application', 'email', 'thank you', 'follow up', 'reference letter', 'recruiter'],
     icon: 'Briefcase',
     gradient: 'from-[#0284C7] via-[#0369A1] to-[#1E3A8A]',
     glowColor: 'rgba(2, 132, 199, 0.34)',
@@ -195,9 +207,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Interview Prep',
     navLabel: 'Interview Prep',
     description:
-      'Generate role-specific interview questions with STAR prompts and build timed Present–Past–Future self-introduction scripts.',
+      'Practice role-specific questions, STAR prompts, and timed self-introductions.',
     longDescription:
       'Walk into phone screens, panel rounds, and technical interviews with structured practice questions, cue cards, and clear self-introduction scripts.',
+    keywords: ['interview', 'questions', 'star method', 'self introduction', 'tell me about yourself', 'prep'],
     icon: 'MessageSquare',
     gradient: 'from-[#9333EA] via-[#7E22CE] to-[#6B21A8]',
     glowColor: 'rgba(147, 51, 234, 0.34)',
@@ -211,9 +224,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'Career Plan',
     navLabel: 'Career Tools',
     description:
-      'Map structured career paths with skill milestones, role progression stages, and printable development roadmaps.',
+      'Map 3-stage career paths with skill milestones and printable roadmaps.',
     longDescription:
       'Plan your next promotion or industry transition with interactive milestone roadmaps covering target roles, skill priorities, and practical timelines.',
+    keywords: ['career path', 'planner', 'roadmap', 'milestones', 'promotion', 'transition'],
     icon: 'TrendingUp',
     gradient: 'from-[#22C55E] via-[#16A34A] to-[#15803D]',
     glowColor: 'rgba(22, 163, 74, 0.32)',
@@ -227,9 +241,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'LinkedIn Tools',
     navLabel: 'LinkedIn',
     description:
-      'Craft searchable LinkedIn headlines within the 220-character limit with live profile card previews and proven formulas.',
+      'Craft searchable LinkedIn headlines under 220 characters with preview.',
     longDescription:
       'Align your online professional identity with your resume using clear, keyword-aware headlines and profile positioning tools.',
+    keywords: ['linkedin', 'headline', 'profile', 'branding', 'recruiter search', '220 characters'],
     icon: 'Globe',
     gradient: 'from-[#0A66C2] via-[#2563EB] to-[#6D28D9]',
     glowColor: 'rgba(10, 102, 194, 0.34)',
@@ -243,9 +258,10 @@ export const CATEGORIES: ToolCategory[] = [
     shortName: 'PDF Tools',
     navLabel: 'PDF Tools',
     description:
-      'Convert pasted resume or CV text into clean, selectable-text A4 or US Letter PDF documents directly in your browser.',
+      'Convert resume or CV text into clean selectable-text A4 or US Letter PDFs.',
     longDescription:
       'Generate crisp, print-ready career PDFs with custom page size, margins, typography, and accent styling—without uploading personal files to any server.',
+    keywords: ['pdf', 'export', 'document', 'a4', 'us letter', 'formatter', 'print'],
     icon: 'FileDown',
     gradient: 'from-[#F97316] via-[#EA580C] to-[#B91C1C]',
     glowColor: 'rgba(234, 88, 12, 0.34)',
@@ -257,4 +273,22 @@ export const CATEGORIES: ToolCategory[] = [
 
 export function getCategoryBySlug(slug: string): ToolCategory | undefined {
   return CATEGORIES.find((c) => c.slug === slug);
+}
+
+export function searchCategories(query: string): ToolCategory[] {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return CATEGORIES;
+  const terms = normalized.split(/\s+/).filter(Boolean);
+  return CATEGORIES.filter((cat) => {
+    const haystack = [
+      cat.name,
+      cat.shortName,
+      cat.description,
+      cat.longDescription,
+      ...cat.keywords,
+    ]
+      .join(' ')
+      .toLowerCase();
+    return terms.every((term) => haystack.includes(term));
+  });
 }

@@ -197,9 +197,9 @@ export function CountryPage() {
           <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E1B4B] dark:text-white">
             Recommended Tools for {country.name}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {recommendedTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} showCategory />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 gap-x-4 gap-y-9 sm:gap-x-6 sm:gap-y-12 justify-items-center pt-2">
+            {recommendedTools.map((tool, idx) => (
+              <ToolCard key={tool.slug} tool={tool} showCategory index={idx} />
             ))}
           </div>
         </section>

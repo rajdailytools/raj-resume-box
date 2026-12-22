@@ -68,9 +68,9 @@ export function SavedToolsPage() {
             </div>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {savedTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} showCategory />
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-9 sm:gap-x-6 sm:gap-y-12 justify-items-center pt-2">
+            {savedTools.map((tool, idx) => (
+              <ToolCard key={tool.slug} tool={tool} showCategory index={idx} />
             ))}
           </div>
         )}

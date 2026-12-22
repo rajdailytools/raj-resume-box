@@ -44,7 +44,7 @@ export function CategoryCarousel() {
     el.scrollTo({ left: (index / (dotCount - 1)) * maxScroll, behavior: 'smooth' });
   };
 
-  // Gentle auto-advance carousel that respects hover/touch/focus and reduced motion
+  // Gentle auto-advance carousel that pauses on hover/touch/focus and honors reduced motion
   useEffect(() => {
     if (paused) return;
     const prefersReduced =
@@ -82,7 +82,7 @@ export function CategoryCarousel() {
         type="button"
         onClick={() => scrollByAmount(-1)}
         aria-label="Scroll categories left"
-        className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-[#191638] border border-violet-200 dark:border-violet-800 text-[#1E1B4B] dark:text-white shadow-soft-purple hover:border-[#6D28D9] hover:text-[#6D28D9] transition absolute -left-2 lg:-left-4 top-[42%] -translate-y-1/2 z-10"
+        className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-[#191638] border border-violet-200 dark:border-violet-800 text-[#1E1B4B] dark:text-white shadow-soft-purple hover:border-[#6D28D9] hover:text-[#6D28D9] transition absolute -left-2 lg:-left-4 top-[40%] -translate-y-1/2 z-10"
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
@@ -91,34 +91,48 @@ export function CategoryCarousel() {
       <div
         ref={scrollRef}
         onScroll={updateActiveDot}
-        className="flex items-stretch gap-3.5 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-3 px-1"
+        className="flex items-start gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory py-4 px-2"
       >
-        {CATEGORIES.map((category) => {
+        {CATEGORIES.map((category, index) => {
           const toolCount = getToolsByCategory(category.slug).length;
+          const delaySec = `${((index % 5) * 0.5).toFixed(2)}s`;
           return (
             <Link
               key={category.slug}
               to={`/category/${category.slug}`}
-              className="group snap-start shrink-0 flex flex-col items-center focus-visible:outline-none"
+              className="group snap-start shrink-0 flex flex-col items-center text-center focus-visible:outline-none w-[136px] sm:w-[156px]"
             >
               <div
-                className={`relative w-[132px] h-[132px] sm:w-[152px] sm:h-[152px] rounded-full bg-gradient-to-br ${category.gradient} border-[4px] border-white/95 dark:border-white/20 circle-3d-ring flex flex-col items-center justify-center text-center px-3 transition-transform duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.03]`}
+                className="relative flex items-center justify-center animate-float-badge"
+                style={{ animationDelay: delaySec }}
               >
-                {/* Gloss top highlight */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-2 inset-x-6 h-8 rounded-full bg-gradient-to-b from-white/40 to-transparent"
+                  className="pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#6D28D9]/28 via-[#A78BFA]/26 to-[#F97316]/30 blur-md animate-glow-ring"
+                  style={{ animationDelay: delaySec }}
                 />
-                <span className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white/95 shadow-sm flex items-center justify-center mb-1.5 transition-transform duration-300 group-hover:scale-110">
-                  <ToolIcon name={category.icon} className="w-6 h-6 text-[#1E1B4B]" />
-                </span>
-                <span className="relative text-[12px] sm:text-[13px] font-extrabold text-white leading-tight drop-shadow-sm line-clamp-2">
-                  {category.shortName}
-                </span>
-                <span className="relative mt-0.5 text-[10.5px] font-bold text-white/90 tabular-nums">
-                  {toolCount} {toolCount === 1 ? 'Tool' : 'Tools'}
-                </span>
+                <div
+                  className={`relative w-[124px] h-[124px] sm:w-[144px] sm:h-[144px] shrink-0 aspect-square rounded-full bg-gradient-to-br ${category.gradient} circle-3d-badge flex flex-col items-center justify-center px-2.5 transition-all duration-300 group-hover:-translate-y-1.5 group-hover:scale-[1.05] group-active:scale-[0.97]`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-2 inset-x-5 h-[36%] rounded-full bg-gradient-to-b from-white/45 via-white/15 to-transparent"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-1.5 inset-x-6 h-2.5 rounded-full bg-[#F97316]/30 blur-sm"
+                  />
+                  <span className="relative w-12 h-12 sm:w-14 sm:h-14 aspect-square rounded-full bg-white/95 shadow-[0_6px_14px_-4px_rgba(30,27,75,0.28)] flex items-center justify-center mb-1 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                    <ToolIcon name={category.icon} className="w-6 h-6 sm:w-7 sm:h-7 text-[#1E1B4B]" />
+                  </span>
+                  <span className="relative text-[10.5px] font-extrabold text-white/95 tabular-nums drop-shadow-sm">
+                    {toolCount} {toolCount === 1 ? 'Tool' : 'Tools'}
+                  </span>
+                </div>
               </div>
+              <span className="mt-3 text-xs sm:text-[13px] font-extrabold text-[#1E1B4B] dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] leading-snug line-clamp-2 transition-colors">
+                {category.shortName}
+              </span>
             </Link>
           );
         })}
@@ -129,7 +143,7 @@ export function CategoryCarousel() {
         type="button"
         onClick={() => scrollByAmount(1)}
         aria-label="Scroll categories right"
-        className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-[#191638] border border-violet-200 dark:border-violet-800 text-[#1E1B4B] dark:text-white shadow-soft-purple hover:border-[#6D28D9] hover:text-[#6D28D9] transition absolute -right-2 lg:-right-4 top-[42%] -translate-y-1/2 z-10"
+        className="hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-[#191638] border border-violet-200 dark:border-violet-800 text-[#1E1B4B] dark:text-white shadow-soft-purple hover:border-[#6D28D9] hover:text-[#6D28D9] transition absolute -right-2 lg:-right-4 top-[40%] -translate-y-1/2 z-10"
       >
         <ChevronRight className="w-5 h-5" />
       </button>

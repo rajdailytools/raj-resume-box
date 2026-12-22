@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Compass, FileText } from 'lucide-react';
+import { ArrowLeft, Compass } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
 import { getPopularTools } from '../data/tools';
+import { ToolCard } from '../components/ToolCard';
 
 export function NotFoundPage() {
   const popular = getPopularTools().slice(0, 4);
@@ -43,25 +44,13 @@ export function NotFoundPage() {
         </Link>
       </div>
 
-      <div className="mt-12 pt-10 border-t border-slate-200 dark:border-slate-800 text-left">
-        <h2 className="text-sm font-bold text-[#172033] dark:text-[#F8FAFC] mb-4 text-center">
+      <div className="mt-12 pt-10 border-t border-violet-200/70 dark:border-violet-900/50">
+        <h2 className="text-sm font-bold text-[#1E1B4B] dark:text-[#F8FAFC] mb-6 text-center">
           Popular Tools on RajResumeBox
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {popular.map((tool) => (
-            <Link
-              key={tool.slug}
-              to={`/tools/${tool.slug}`}
-              className="flex items-start gap-3 p-4 rounded-xl bg-white dark:bg-[#151F33] border border-slate-200/90 dark:border-slate-800 hover:border-[#6D4AFF] transition-colors"
-            >
-              <FileText className="w-4 h-4 text-[#6D4AFF] dark:text-[#A78BFA] shrink-0 mt-0.5" />
-              <div>
-                <p className="text-sm font-bold text-[#172033] dark:text-[#F8FAFC]">{tool.name}</p>
-                <p className="mt-0.5 text-xs text-[#64748B] line-clamp-1">
-                  {tool.shortDescription}
-                </p>
-              </div>
-            </Link>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-7 justify-items-center">
+          {popular.map((tool, index) => (
+            <ToolCard key={tool.slug} tool={tool} index={index} />
           ))}
         </div>
       </div>
