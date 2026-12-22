@@ -1,23 +1,30 @@
 import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronRight, Search, X } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
-import { searchTools, TOOLS } from '../data/tools';
+import { getToolsByCategory, searchTools, TOOLS, type ToolType } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
+import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
 import { useSeo } from '../hooks/useSeo';
+
+type SortOption = 'popular' | 'name-asc' | 'name-desc' | 'newest';
 
 export function AllToolsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
   const initialCategory = searchParams.get('category') || 'all';
+  const initialSort = (searchParams.get('sort') as SortOption) || 'popular';
 
   const [query, setQuery] = useState(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [selectedType, setSelectedType] = useState<'all' | ToolType>('all');
+  const [sortBy, setSortBy] = useState<SortOption>(initialSort);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useSeo({
-    title: 'All 18 Free Resume, CV & Career Tools | RajResumeBox',
+    title: `All ${TOOLS.length} Free Resume, CV & Career Tools | RajResumeBox`,
     description:
-      'Browse all 18 free online resume builders, CV makers, cover letter writers, ATS checkers, and interview tools on RajResumeBox.',
+      'Search and filter all 29 free browser-local resume builders, CV makers, cover letter generators, template customizers, ATS checkers, and interview tools on RajResumeBox.',
     canonicalPath: '/tools',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -25,152 +32,217 @@ export function AllToolsPage() {
     ],
   });
 
-  const filteredTools = useMemo(() => {
-    const matched = searchTools(query);
-    if (selectedCategory === 'all') return matched;
-    return matched.filter((tool) => tool.categorySlug === selectedCategory);
-  }, [query, selectedCategory]);
+  const results = useMemo(() => {
+    let list = searchTools(query);
+    if (selectedCategory !== 'all') {
+      list = list.filter((t) => t.categorySlug === selectedCategory);
+    }
+    if (selectedType !== 'all') {
+      list = list.filter((t) => t.toolType === selectedType);
+    }
+    const sorted = [...list];
+    if (sortBy === 'name-asc') {
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortBy === 'name-desc') {
+      sorted.sort((a, b) => b.name.localeCompare(a.name));
+    } else if (sortBy === 'newest') {
+      sorted.sort((a, b) => Number(Boolean(b.recentlyAdded)) - Number(Boolean(a.recentlyAdded)));
+    } else {
+      sorted.sort((a, b) => Number(Boolean(b.popular)) - Number(Boolean(a.popular)));
+    }
+    return sorted;
+  }, [query, selectedCategory, selectedType, sortBy]);
 
-  const handleQueryChange = (value: string) => {
-    setQuery(value);
-    const next = new URLSearchParams(searchParams);
-    if (value.trim()) next.set('q', value);
-    else next.delete('q');
-    setSearchParams(next, { replace: true });
-  };
-
-  const handleCategoryChange = (slug: string) => {
-    setSelectedCategory(slug);
-    const next = new URLSearchParams(searchParams);
-    if (slug !== 'all') next.set('category', slug);
-    else next.delete('category');
-    setSearchParams(next, { replace: true });
-  };
-
-  const resetFilters = () => {
+  const handleReset = () => {
     setQuery('');
     setSelectedCategory('all');
-    setSearchParams({}, { replace: true });
+    setSelectedType('all');
+    setSortBy('popular');
+    setSearchParams({});
   };
+
+  const hasActiveFilters =
+    query.trim() !== '' || selectedCategory !== 'all' || selectedType !== 'all' || sortBy !== 'popular';
 
   return (
     <div className="pb-16">
-      <section className="bg-white dark:bg-[#0E1729] border-b border-slate-200/90 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
-            <Link to="/" className="hover:text-[#6D4AFF] dark:hover:text-[#A78BFA]">
-              Home
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#172033] dark:text-[#F8FAFC] font-semibold">All Tools</span>
-          </nav>
-
-          <div className="mt-4 max-w-3xl">
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172554] dark:text-[#F8FAFC]">
+      <section className="hero-lavender-bg border-b border-violet-100/90 dark:border-violet-900/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-6">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
               All {TOOLS.length} Career &amp; Resume Tools
             </h1>
-            <p className="mt-2.5 text-sm sm:text-base text-[#64748B] dark:text-slate-300 leading-relaxed">
-              Search by tool name, job-search task, or category. Every utility runs locally in your
-              browser with instant editing and clean export options.
+            <p className="mt-2 text-sm sm:text-base text-[#64748B] dark:text-violet-200/85 max-w-2xl">
+              Instant search, category filtering, tool-type filters, and smart sorting across all {CATEGORIES.length} categories.
             </p>
           </div>
 
-          {/* Search Input & Category Filter Tabs */}
-          <div className="mt-6 space-y-4">
-            <div className="relative max-w-xl">
-              <Search className="w-4 h-4 text-[#6D4AFF] dark:text-[#A78BFA] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div className="flex-1 flex items-center gap-3 px-4 h-12 rounded-full bg-white dark:bg-[#191638] border border-violet-200 dark:border-violet-800 shadow-soft-purple">
+              <Search className="w-4.5 h-4.5 text-[#6D28D9] dark:text-[#A78BFA] shrink-0" />
               <input
                 type="search"
                 value={query}
-                onChange={(e) => handleQueryChange(e.target.value)}
-                placeholder="Filter tools by name or keyword (e.g. ATS, fresher, LinkedIn)..."
-                aria-label="Filter tools"
-                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[#151F33] pl-10 pr-10 py-3 text-sm text-[#172033] dark:text-[#F8FAFC] placeholder:text-[#64748B] focus:border-[#6D4AFF] focus:outline-none"
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Search tools, keywords, categories, or countries..."
+                aria-label="Search all tools"
+                className="w-full bg-transparent text-sm text-[#1E1B4B] dark:text-white placeholder:text-[#64748B] focus:outline-none"
               />
               {query && (
                 <button
                   type="button"
-                  onClick={() => handleQueryChange('')}
-                  aria-label="Clear filter"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#64748B] hover:text-[#172033] dark:hover:text-white"
+                  onClick={() => setQuery('')}
+                  aria-label="Clear search"
+                  className="text-[#64748B] hover:text-[#6D28D9]"
                 >
                   <X className="w-4 h-4" />
                 </button>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setFiltersOpen((p) => !p)}
+              aria-expanded={filtersOpen}
+              className="inline-flex items-center justify-center gap-2 px-5 h-12 rounded-full bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white text-xs sm:text-sm font-bold shadow-purple-cta hover:brightness-105 transition shrink-0"
+            >
+              <SlidersHorizontal className="w-4 h-4" />
+              <span>Filters</span>
+            </button>
+          </div>
+
+          {filtersOpen && (
+            <div className="rounded-2xl bg-white dark:bg-[#191638] border border-violet-200 dark:border-violet-800/70 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 shadow-soft-purple">
+              <div>
+                <label htmlFor="flt-cat" className="block text-xs font-bold text-[#1E1B4B] dark:text-white mb-1.5">
+                  Category
+                </label>
+                <select
+                  id="flt-cat"
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="w-full rounded-xl border border-violet-200 dark:border-violet-800 bg-[#F8F7FF] dark:bg-[#0F0D24] px-3 py-2 text-sm text-[#1E1B4B] dark:text-white"
+                >
+                  <option value="all">All 15 Categories ({TOOLS.length})</option>
+                  {CATEGORIES.map((cat) => (
+                    <option key={cat.slug} value={cat.slug}>
+                      {cat.name} ({getToolsByCategory(cat.slug).length})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor="flt-type" className="block text-xs font-bold text-[#1E1B4B] dark:text-white mb-1.5">
+                  Tool Type
+                </label>
+                <select
+                  id="flt-type"
+                  value={selectedType}
+                  onChange={(e) => setSelectedType(e.target.value as 'all' | ToolType)}
+                  className="w-full rounded-xl border border-violet-200 dark:border-violet-800 bg-[#F8F7FF] dark:bg-[#0F0D24] px-3 py-2 text-sm text-[#1E1B4B] dark:text-white"
+                >
+                  <option value="all">All Types</option>
+                  <option value="builder">Builder</option>
+                  <option value="generator">Generator</option>
+                  <option value="checker">Checker / Analyzer</option>
+                  <option value="formatter">Formatter / Template</option>
+                  <option value="planner">Planner / Prep</option>
+                </select>
+              </div>
+              <div>
+                <label htmlFor="flt-sort" className="block text-xs font-bold text-[#1E1B4B] dark:text-white mb-1.5">
+                  Sort By
+                </label>
+                <select
+                  id="flt-sort"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as SortOption)}
+                  className="w-full rounded-xl border border-violet-200 dark:border-violet-800 bg-[#F8F7FF] dark:bg-[#0F0D24] px-3 py-2 text-sm text-[#1E1B4B] dark:text-white"
+                >
+                  <option value="popular">Most Popular</option>
+                  <option value="newest">Recently Added</option>
+                  <option value="name-asc">Name (A–Z)</option>
+                  <option value="name-desc">Name (Z–A)</option>
+                </select>
+              </div>
+            </div>
+          )}
+
+          {/* Category Quick Chips */}
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button
+              type="button"
+              onClick={() => setSelectedCategory('all')}
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold border whitespace-nowrap shrink-0 transition ${
+                selectedCategory === 'all'
+                  ? 'bg-[#6D28D9] border-[#6D28D9] text-white shadow-purple-cta'
+                  : 'bg-white dark:bg-[#191638] border-violet-100 dark:border-violet-800 text-[#1E1B4B] dark:text-violet-100 hover:border-[#A78BFA]'
+              }`}
+            >
+              All ({TOOLS.length})
+            </button>
+            {CATEGORIES.map((cat) => (
               <button
+                key={cat.slug}
                 type="button"
-                onClick={() => handleCategoryChange('all')}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-                  selectedCategory === 'all'
-                    ? 'bg-[#172554] dark:bg-[#6D4AFF] text-white'
-                    : 'bg-slate-100 dark:bg-[#151F33] text-[#64748B] dark:text-slate-300 hover:text-[#172033] dark:hover:text-white'
+                onClick={() => setSelectedCategory(cat.slug)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold border whitespace-nowrap shrink-0 transition ${
+                  selectedCategory === cat.slug
+                    ? 'bg-[#6D28D9] border-[#6D28D9] text-white shadow-purple-cta'
+                    : 'bg-white dark:bg-[#191638] border-violet-100 dark:border-violet-800 text-[#1E1B4B] dark:text-violet-100 hover:border-[#A78BFA]'
                 }`}
               >
-                All Categories ({TOOLS.length})
+                {cat.shortName} ({getToolsByCategory(cat.slug).length})
               </button>
-              {CATEGORIES.map((cat) => (
-                <button
-                  key={cat.slug}
-                  type="button"
-                  onClick={() => handleCategoryChange(cat.slug)}
-                  className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap ${
-                    selectedCategory === cat.slug
-                      ? 'bg-[#172554] dark:bg-[#6D4AFF] text-white'
-                      : 'bg-slate-100 dark:bg-[#151F33] text-[#64748B] dark:text-slate-300 hover:text-[#172033] dark:hover:text-white'
-                  }`}
-                >
-                  {cat.navLabel}
-                </button>
-              ))}
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <div className="mb-5 flex items-center justify-between text-xs text-[#64748B]">
-          <span className="tabular-nums">
-            Showing {filteredTools.length} of {TOOLS.length} tools
-          </span>
-          {(query || selectedCategory !== 'all') && (
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-10">
+        <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <p className="font-bold text-[#64748B] dark:text-violet-300/80 tabular-nums">
+            Showing {results.length} of {TOOLS.length} tools
+          </p>
+          {hasActiveFilters && (
             <button
               type="button"
-              onClick={resetFilters}
-              className="font-semibold text-[#6D4AFF] dark:text-[#A78BFA] hover:underline"
+              onClick={handleReset}
+              className="font-bold text-[#F97316] hover:underline"
             >
-              Reset filters
+              Clear all filters
             </button>
           )}
         </div>
 
-        {filteredTools.length === 0 ? (
-          <div className="rounded-xl bg-white dark:bg-[#151F33] border border-slate-200 dark:border-slate-800 p-12 text-center">
-            <h2 className="text-lg font-bold text-[#172033] dark:text-[#F8FAFC]">
-              No matching career tools found
+        {results.length === 0 ? (
+          <div className="rounded-3xl bg-white dark:bg-[#191638] border border-violet-100 dark:border-violet-800/60 p-12 text-center shadow-soft-purple">
+            <h2 className="text-xl font-extrabold text-[#1E1B4B] dark:text-white">
+              No matching tools found
             </h2>
-            <p className="mt-2 text-sm text-[#64748B] max-w-md mx-auto">
-              We could not find a tool matching &ldquo;{query}&rdquo; in the selected category. Try
-              clearing filters or searching for resume, CV, cover letter, or ATS.
+            <p className="mt-2 text-sm text-[#64748B]">
+              Try clearing your search or switching category/tool-type filters.
             </p>
             <button
               type="button"
-              onClick={resetFilters}
-              className="mt-5 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#172554] dark:bg-[#6D4AFF] text-white hover:opacity-95"
+              onClick={handleReset}
+              className="mt-5 px-6 py-2.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#7C3AED] to-[#6D28D9]"
             >
-              Show All 18 Tools
+              Show All {TOOLS.length} Tools
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTools.map((tool) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {results.map((tool) => (
               <ToolCard key={tool.slug} tool={tool} showCategory />
             ))}
           </div>
         )}
-      </section>
+
+        <div className="flex justify-center pt-4">
+          <AdsterraBanner300x250 placementId="all-tools-bottom" />
+        </div>
+      </div>
     </div>
   );
 }

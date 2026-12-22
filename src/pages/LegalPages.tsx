@@ -31,19 +31,19 @@ function LegalPageShell({
 
   return (
     <div className="pb-16">
-      <section className="bg-white dark:bg-[#0E1729] border-b border-slate-200/90 dark:border-slate-800">
+      <section className="hero-lavender-bg border-b border-violet-100/90 dark:border-violet-900/50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
-            <Link to="/" className="hover:text-[#6D4AFF] dark:hover:text-[#A78BFA]">
+            <Link to="/" className="hover:text-[#6D28D9] dark:hover:text-[#A78BFA]">
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#172033] dark:text-[#F8FAFC] font-semibold">{title}</span>
+            <span className="text-[#1E1B4B] dark:text-white font-semibold">{title}</span>
           </nav>
-          <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172554] dark:text-[#F8FAFC]">
+          <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
             {title}
           </h1>
-          <p className="mt-2 text-sm text-[#64748B] dark:text-slate-300">{subtitle}</p>
+          <p className="mt-2 text-sm text-[#64748B] dark:text-violet-200/80">{subtitle}</p>
         </div>
       </section>
 
@@ -70,9 +70,9 @@ export function PrivacyPolicyPage() {
           1. Local Browser-First Processing
         </h2>
         <p className="text-[#64748B] dark:text-slate-300">
-          RajResumeBox is designed so that all 18 resume, CV, cover letter, ATS checking, and career
-          writing tools operate directly inside your web browser. Personal details you type into
-          builders, as well as resume files you select inside the ATS Resume Checker, are processed
+          RajResumeBox is designed so that all 29 resume, CV, cover letter, ATS checking, formatting,
+          planning, and career writing tools operate directly inside your web browser. Personal details
+          you type into builders, as well as resume files you select inside the checkers, are processed
           locally in memory and are not transmitted to external servers by RajResumeBox.
         </p>
       </section>
@@ -84,9 +84,9 @@ export function PrivacyPolicyPage() {
         <p className="text-[#64748B] dark:text-slate-300">
           To improve usability, RajResumeBox uses your browser&apos;s{' '}
           <code className="font-mono text-xs">localStorage</code> solely to remember your light/dark
-          theme preference and optional local builder drafts on your own device. You can clear
-          drafts at any time using the Reset button inside each tool or through your browser site
-          data controls.
+          theme preference, bookmarked favorite tools, optional country preference, and local builder
+          drafts on your own device. You can clear drafts at any time using the Reset button inside
+          each tool or through your browser site data controls.
         </p>
       </section>
 

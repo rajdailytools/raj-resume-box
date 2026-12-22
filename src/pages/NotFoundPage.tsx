@@ -8,17 +8,17 @@ export function NotFoundPage() {
 
   useSeo({
     title: 'Page Not Found (404) | RajResumeBox',
-    description:
-      'The page you requested could not be found on RajResumeBox. Return to the homepage or explore all 18 free career and resume tools.',
+      description:
+      'The page you requested could not be found on RajResumeBox. Return to the homepage or explore all 29 free career and resume tools.',
     canonicalPath: '/404',
   });
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
-      <p className="font-mono text-sm font-semibold text-[#6D4AFF] dark:text-[#A78BFA] tabular-nums">
+      <p className="font-mono text-sm font-bold text-[#6D28D9] dark:text-[#A78BFA] tabular-nums">
         Error 404
       </p>
-      <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172554] dark:text-[#F8FAFC]">
+      <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
         We couldn&apos;t find that page
       </h1>
       <p className="mt-3 text-sm sm:text-base text-[#64748B] dark:text-slate-300 max-w-lg mx-auto leading-relaxed">
@@ -29,17 +29,17 @@ export function NotFoundPage() {
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#172554] dark:bg-[#6D4AFF] text-white hover:opacity-95"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white shadow-purple-cta hover:brightness-105"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Home</span>
         </Link>
         <Link
           to="/tools"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#151F33] text-[#172033] dark:text-[#F8FAFC] hover:border-[#6D4AFF]"
+          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold border border-violet-200 dark:border-violet-800 bg-white dark:bg-[#191638] text-[#1E1B4B] dark:text-white hover:border-[#6D28D9]"
         >
           <Compass className="w-4 h-4" />
-          <span>Explore All 18 Tools</span>
+          <span>Explore All 29 Tools</span>
         </Link>
       </div>
 

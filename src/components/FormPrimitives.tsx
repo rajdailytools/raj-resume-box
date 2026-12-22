@@ -3,7 +3,7 @@ import { Check, Copy, Download, Printer, RotateCcw } from 'lucide-react';
 import { copyToClipboard } from '../utils/exportUtils';
 
 export const inputBaseClasses =
-  'w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0B1220] px-3.5 py-2.5 text-sm text-[#172033] dark:text-[#F8FAFC] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#6D4AFF] dark:focus:border-[#A78BFA] focus:outline-none transition-colors';
+  'w-full rounded-xl border border-violet-200 dark:border-violet-800/80 bg-white dark:bg-[#0F0D24] px-3.5 py-2.5 text-sm text-[#1E1B4B] dark:text-[#F5F3FF] placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-[#6D28D9] dark:focus:border-[#A78BFA] focus:outline-none transition-colors';
 
 interface FieldProps {
   label: string;
@@ -119,7 +119,7 @@ export function DocumentActionBar({
         <button
           type="button"
           onClick={onDownloadPdf}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#172554] dark:bg-[#6D4AFF] text-white hover:opacity-95 transition-opacity whitespace-nowrap"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white shadow-purple-cta hover:brightness-105 transition whitespace-nowrap"
         >
           <Download className="w-3.5 h-3.5" />
           <span>Download PDF</span>

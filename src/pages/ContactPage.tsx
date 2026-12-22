@@ -70,18 +70,18 @@ export function ContactPage() {
 
   return (
     <div className="pb-16">
-      <section className="bg-white dark:bg-[#0E1729] border-b border-slate-200/90 dark:border-slate-800">
+      <section className="hero-lavender-bg border-b border-violet-100/90 dark:border-violet-900/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-[#64748B]">
-            <Link to="/" className="hover:text-[#6D4AFF] dark:hover:text-[#A78BFA]">
+            <Link to="/" className="hover:text-[#6D28D9] dark:hover:text-[#A78BFA]">
               Home
             </Link>
             <ChevronRight className="w-3.5 h-3.5" />
-            <span className="text-[#172033] dark:text-[#F8FAFC] font-semibold">Contact Us</span>
+            <span className="text-[#1E1B4B] dark:text-white font-semibold">Contact Us</span>
           </nav>
 
           <div className="mt-4 max-w-3xl">
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#172554] dark:text-[#F8FAFC]">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E1B4B] dark:text-white">
               Contact RajResumeBox
             </h1>
             <p className="mt-2.5 text-sm sm:text-base text-[#64748B] dark:text-slate-300 leading-relaxed">
@@ -158,7 +158,7 @@ export function ContactPage() {
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#172554] dark:bg-[#6D4AFF] text-white hover:opacity-95"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold bg-gradient-to-r from-[#7C3AED] to-[#6D28D9] text-white shadow-purple-cta hover:brightness-105"
               >
                 <Send className="w-4 h-4" />
                 <span>Prepare Message Draft</span>
