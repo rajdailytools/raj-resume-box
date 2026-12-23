@@ -8,6 +8,34 @@ import {
   TextInput,
 } from '../components/FormPrimitives';
 import { downloadPlainLetterPdf, downloadTextFile } from '../utils/exportUtils';
+import { CountryFlag } from '../components/CountryFlag';
+import {
+  COUNTRY_RESUME_CONFIGS,
+  getCountryResumeConfig,
+} from '../features/resumeBuilder/countryConfigs';
+import type { CountryCodeSlug } from '../features/resumeBuilder/types';
+
+function formatDateForCountry(slug: CountryCodeSlug): string {
+  const now = new Date();
+  if (slug === 'usa' || slug === 'canada') {
+    return now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  if (slug === 'japan') {
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}/${m}/${d}`;
+  }
+  return now.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+function getClosingForCountry(slug: CountryCodeSlug, hiringManager: string): string {
+  const isCommonwealth = ['uk', 'india', 'australia', 'singapore'].includes(slug);
+  if (isCommonwealth) {
+    return hiringManager.trim() ? 'Yours sincerely,' : 'Yours faithfully,';
+  }
+  return 'Sincerely,';
+}
 
 type CoverTone = 'professional' | 'enthusiastic' | 'executive' | 'concise';
 type ExpLevel = 'fresher' | 'mid' | 'senior' | 'career-change';
@@ -46,7 +74,7 @@ const INITIAL_STATE: FormState = {
   tone: 'professional',
 };
 
-function generateLetter(form: FormState): string {
+function generateLetter(form: FormState, countrySlug: CountryCodeSlug = 'india'): string {
   const salutation = form.hiringManager.trim()
     ? `Dear ${form.hiringManager.trim()},`
     : `Dear Hiring Team at ${form.companyName.trim()},`;
@@ -108,15 +136,17 @@ function generateLetter(form: FormState): string {
     '',
     closingLine,
     '',
-    'Sincerely,',
+    getClosingForCountry(countrySlug, form.hiringManager),
     form.fullName.trim(),
   ].join('\n');
 }
 
 export function CoverLetterTool() {
+  const [selectedCountry, setSelectedCountry] = useState<CountryCodeSlug>('india');
   const [form, setForm] = useState<FormState>(INITIAL_STATE);
-  const [output, setOutput] = useState<string>(() => generateLetter(INITIAL_STATE));
+  const [output, setOutput] = useState<string>(() => generateLetter(INITIAL_STATE, 'india'));
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const activeCountry = getCountryResumeConfig(selectedCountry) || COUNTRY_RESUME_CONFIGS[0];
 
   const validate = (): boolean => {
     const nextErrors: Record<string, string> = {};
@@ -131,7 +161,7 @@ export function CoverLetterTool() {
   const handleGenerate = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
-    setOutput(generateLetter(form));
+    setOutput(generateLetter(form, selectedCountry));
   };
 
   const handleReset = () => {
@@ -169,13 +199,43 @@ export function CoverLetterTool() {
             type="button"
             onClick={() => {
               setForm(INITIAL_STATE);
-              setOutput(generateLetter(INITIAL_STATE));
+              setOutput(generateLetter(INITIAL_STATE, selectedCountry));
               setErrors({});
             }}
             className="text-xs font-semibold text-[#6D4AFF] dark:text-[#A78BFA] hover:underline"
           >
             Load sample
           </button>
+        </div>
+
+        <div className="rounded-lg bg-[#F8F7FF] dark:bg-[#0F0D24] border border-violet-100 dark:border-violet-800/70 p-3 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <label htmlFor="cl-country" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E1B4B] dark:text-violet-100">
+              <CountryFlag code={activeCountry.flagCode} className="w-4 h-3 rounded-[2px] shrink-0" />
+              <span>Target Country Format</span>
+            </label>
+            <select
+              id="cl-country"
+              value={selectedCountry}
+              onChange={(e) => {
+                const next = e.target.value as CountryCodeSlug;
+                setSelectedCountry(next);
+                const nextForm = { ...form, date: formatDateForCountry(next) };
+                setForm(nextForm);
+                if (output) setOutput(generateLetter(nextForm, next));
+              }}
+              className="rounded-md border border-violet-200 dark:border-violet-700 bg-white dark:bg-[#191638] px-2.5 py-1 text-xs font-semibold text-[#1E1B4B] dark:text-white focus:border-[#6D28D9] focus:outline-none cursor-pointer"
+            >
+              {COUNTRY_RESUME_CONFIGS.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="text-[11px] text-[#64748B] dark:text-violet-300/80 leading-relaxed">
+            {activeCountry.defaultPaper} · {activeCountry.defaultDateFormat} · Closing: &ldquo;{getClosingForCountry(selectedCountry, form.hiringManager)}&rdquo;
+          </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

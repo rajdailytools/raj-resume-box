@@ -1,11 +1,10 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { MainLayout } from './layouts/MainLayout';
 import { HomePage } from './pages/HomePage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryPage } from './pages/CategoryPage';
-import { CountriesPage } from './pages/CountriesPage';
-import { CountryPage } from './pages/CountryPage';
+import { GuidesPage } from './pages/GuidesPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import { AboutPage } from './pages/AboutPage';
@@ -36,8 +35,9 @@ export default function App() {
           <Route path="tools/:toolSlug" element={<ToolDetailPage />} />
           <Route path="categories" element={<CategoriesPage />} />
           <Route path="category/:categorySlug" element={<CategoryPage />} />
-          <Route path="countries" element={<CountriesPage />} />
-          <Route path="country/:countrySlug" element={<CountryPage />} />
+          <Route path="guides" element={<GuidesPage />} />
+          <Route path="countries" element={<Navigate to="/guides" replace />} />
+          <Route path="country/:countrySlug" element={<Navigate to="/resume-builder" replace />} />
           <Route path="saved" element={<SavedToolsPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="contact" element={<ContactPage />} />

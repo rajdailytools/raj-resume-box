@@ -19,12 +19,10 @@ import {
   Zap,
 } from 'lucide-react';
 import { CategoryCarousel } from '../components/CategoryCarousel';
-import { CountryFlag } from '../components/CountryFlag';
 import { HeroIllustration3D } from '../components/HeroIllustration3D';
 import { ToolCard } from '../components/ToolCard';
 import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
 import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
-import { COUNTRIES } from '../data/countries';
 import {
   getFeaturedTools,
   getPopularTools,
@@ -53,7 +51,7 @@ export function HomePage() {
   useSeo({
     title: 'RajResumeBox — Build Your Resume. Shape Your Future.',
     description:
-      `Build professional resumes, CVs, cover letters, and career documents with ${TOOLS.length} free, privacy-focused online tools across 15 categories and 10 country formats.`,
+      `Build professional resumes, CVs, cover letters, and career documents with ${TOOLS.length} free, privacy-focused online tools across 15 categories with built-in international formatting.`,
     canonicalPath: '/',
   });
 
@@ -179,47 +177,7 @@ export function HomePage() {
           <CategoryCarousel />
         </section>
 
-        {/* 5. EXPLORE RESUME TOOLS BY COUNTRY (10 Country Pages) */}
-        <section aria-labelledby="countries-heading" className="space-y-4">
-          <div className="flex items-center justify-between gap-3">
-            <h2
-              id="countries-heading"
-              className="inline-flex items-center gap-2.5 text-lg sm:text-2xl font-extrabold text-[#1E1B4B] dark:text-white tracking-tight"
-            >
-              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#6D28D9] to-[#4C1D95] text-white flex items-center justify-center shrink-0">
-                <Globe className="w-4.5 h-4.5" />
-              </span>
-              <span>Explore Resume Tools by Country</span>
-            </h2>
-            <Link
-              to="/countries"
-              className="inline-flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-bold text-[#6D28D9] dark:text-[#C4B5FD] bg-white dark:bg-[#191638] border border-violet-200 dark:border-violet-800 hover:border-[#6D28D9] shadow-sm transition whitespace-nowrap shrink-0"
-            >
-              <span>View All</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 sm:gap-3">
-            {COUNTRIES.map((country) => (
-              <Link
-                key={country.slug}
-                to={`/country/${country.slug}/`}
-                className="group flex flex-col items-center justify-center gap-2 px-2 py-3 rounded-2xl bg-white dark:bg-[#191638] border border-violet-100 dark:border-violet-800/70 shadow-[0_6px_16px_-10px_rgba(109,40,217,0.22)] hover:-translate-y-1 hover:border-[#A78BFA] transition-all text-center"
-              >
-                <CountryFlag
-                  code={country.code}
-                  className="w-11 h-7 rounded-[5px] shadow-sm transition-transform group-hover:scale-105"
-                />
-                <span className="text-xs font-bold text-[#1E1B4B] dark:text-violet-100 truncate max-w-full">
-                  {country.shortName}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        {/* 6. PROMOTIONAL DUO BANNERS (Matching reference purple & cream cards) */}
+        {/* 5. PROMOTIONAL DUO BANNERS (Matching reference purple & cream cards) */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-5" aria-label="Featured platform highlights">
           {/* Left Purple Gradient Card */}
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#9333EA] via-[#7C3AED] to-[#C026D3] p-6 sm:p-8 text-white shadow-[0_18px_36px_-16px_rgba(109,40,217,0.55)] flex items-center justify-between gap-4">
@@ -303,7 +261,7 @@ export function HomePage() {
             { icon: Zap, color: 'text-[#F97316]', title: `${TOOLS.length} Career Tools`, sub: 'Across 15 categories' },
             { icon: ShieldCheck, color: 'text-[#16A34A]', title: 'Local Privacy', sub: 'Runs in your browser' },
             { icon: GraduationCap, color: 'text-[#2563EB]', title: 'All Career Stages', sub: 'Students to Executives' },
-            { icon: Globe, color: 'text-[#EA580C]', title: '10 Country Guides', sub: 'A4 & US Letter defaults' },
+            { icon: Globe, color: 'text-[#EA580C]', title: 'Global Formats', sub: 'Country selector inside tools' },
             { icon: FileCheck2, color: 'text-[#6D28D9]', title: 'Instant PDF Export', sub: 'No account required' },
           ].map((item) => {
             const Icon = item.icon;
@@ -420,7 +378,7 @@ export function HomePage() {
               },
               {
                 title: 'Structured for Global Applicants',
-                body: 'Dedicated country pages explain common A4 vs. US Letter paper sizes, date formatting conventions, and recommended tools.',
+                body: 'Switch country presets right inside relevant tools to adjust A4 vs. US Letter paper sizes, date formatting conventions, and regional tips.',
               },
             ].map((card) => (
               <div

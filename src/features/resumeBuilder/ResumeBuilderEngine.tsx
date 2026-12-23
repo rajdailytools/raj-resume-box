@@ -464,13 +464,27 @@ export function ResumeBuilderEngine({
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <div className="flex flex-wrap items-center gap-2 text-xs text-[#64748B] dark:text-violet-200/80 font-medium">
             <CountryFlag code={activeCountryConfig.flagCode} className="w-5 h-3.5 rounded-[2px] shrink-0" />
-            <span className="font-bold text-[#1E1B4B] dark:text-white">{activeCountryConfig.name}</span>
+            <label htmlFor="toolbar-country-select" className="sr-only">
+              Select target country
+            </label>
+            <select
+              id="toolbar-country-select"
+              value={data.settings.country}
+              onChange={(e) => handleCountrySelect(e.target.value as CountryCodeSlug)}
+              className="rounded-lg border border-violet-200 dark:border-violet-700 bg-[#F8F7FF] dark:bg-[#0F0D24] px-2.5 py-1 text-xs font-bold text-[#1E1B4B] dark:text-white focus:border-[#6D28D9] focus:outline-none cursor-pointer"
+            >
+              {COUNTRY_RESUME_CONFIGS.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
             <span aria-hidden="true">&middot;</span>
             <span>{data.settings.paperSize}</span>
             <span aria-hidden="true">&middot;</span>
             <span className="tabular-nums">{data.settings.dateFormat}</span>
-            <span aria-hidden="true">&middot;</span>
-            <span>Stored locally in browser</span>
+            <span aria-hidden="true" className="hidden sm:inline">&middot;</span>
+            <span className="hidden sm:inline">Stored locally in browser</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">

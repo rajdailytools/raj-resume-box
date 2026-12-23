@@ -18,6 +18,12 @@ import {
   TextInput,
 } from '../../components/FormPrimitives';
 import { downloadStructuredPdf, downloadTextFile } from '../../utils/exportUtils';
+import { CountryFlag } from '../../components/CountryFlag';
+import {
+  COUNTRY_RESUME_CONFIGS,
+  getCountryResumeConfig,
+} from '../../features/resumeBuilder/countryConfigs';
+import type { CountryCodeSlug } from '../../features/resumeBuilder/types';
 import { BUILDER_PRESETS } from './resumePresets';
 import {
   buildPdfBlocks,
@@ -80,9 +86,11 @@ export function UniversalDocumentBuilder({ mode }: UniversalDocumentBuilderProps
   const [fontSize, setFontSize] = useState<'compact' | 'standard' | 'relaxed'>('standard');
   const [visibility, setVisibility] = useState<BuilderSectionVisibility>(config.defaultVisibility);
   const [activeTab, setActiveTab] = useState<EditorTab>('personal');
+  const [selectedCountry, setSelectedCountry] = useState<CountryCodeSlug>('india');
   const [mobileView, setMobileView] = useState<'edit' | 'preview'>('edit');
   const [validationError, setValidationError] = useState<string>('');
   const [statusMessage, setStatusMessage] = useState<string>('');
+  const activeCountry = getCountryResumeConfig(selectedCountry) || COUNTRY_RESUME_CONFIGS[0];
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const updateData = (updater: (prev: ResumeDocumentData) => ResumeDocumentData) => {
@@ -276,6 +284,30 @@ export function UniversalDocumentBuilder({ mode }: UniversalDocumentBuilderProps
               <option value="standard">Standard Text</option>
               <option value="relaxed">Relaxed Text</option>
             </select>
+
+            <div className="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0B1220] px-2.5 py-1.5">
+              <CountryFlag code={activeCountry.flagCode} className="w-4 h-3 rounded-[2px] shrink-0" />
+              <select
+                aria-label="Target country conventions"
+                value={selectedCountry}
+                onChange={(e) => {
+                  const next = e.target.value as CountryCodeSlug;
+                  setSelectedCountry(next);
+                  const cfg = getCountryResumeConfig(next);
+                  if (cfg) {
+                    setStatusMessage(`Loaded ${cfg.name} guidance (${cfg.defaultPaper} · ${cfg.defaultDateFormat}).`);
+                    setTimeout(() => setStatusMessage(''), 2600);
+                  }
+                }}
+                className="bg-transparent text-xs font-semibold text-[#172033] dark:text-slate-200 focus:outline-none cursor-pointer"
+              >
+                {COUNTRY_RESUME_CONFIGS.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.shortName}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

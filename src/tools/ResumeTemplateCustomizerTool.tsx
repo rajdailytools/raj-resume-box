@@ -3,6 +3,12 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { DocumentActionBar, FormField, SelectInput, TextAreaInput, TextInput } from '../components/FormPrimitives';
 import { downloadStructuredPdf } from '../utils/exportUtils';
+import { CountryFlag } from '../components/CountryFlag';
+import {
+  COUNTRY_RESUME_CONFIGS,
+  getCountryResumeConfig,
+} from '../features/resumeBuilder/countryConfigs';
+import type { CountryCodeSlug } from '../features/resumeBuilder/types';
 
 type LayoutId = 'executive' | 'classic' | 'modern-split' | 'minimal';
 type Density = 'compact' | 'standard' | 'airy';
@@ -34,7 +40,9 @@ export function ResumeTemplateCustomizerTool() {
   const [density, setDensity] = useState<Density>('standard');
   const [fontStyle, setFontStyle] = useState<'sans' | 'serif'>('sans');
   const [paperSize, setPaperSize] = useState<'A4' | 'US Letter'>('A4');
+  const [selectedCountry, setSelectedCountry] = useState<CountryCodeSlug>('india');
   const [data, setData] = useState(INITIAL);
+  const activeCountry = getCountryResumeConfig(selectedCountry) || COUNTRY_RESUME_CONFIGS[0];
 
   const bullets = data.experienceBullets
     .split('\n')
@@ -117,6 +125,35 @@ export function ResumeTemplateCustomizerTool() {
           <h2 className="text-base font-extrabold text-[#1E1B4B] dark:text-white">
             Customize Design &amp; Sample Content
           </h2>
+
+          <div className="rounded-xl bg-[#F8F7FF] dark:bg-[#0F0D24] border border-violet-100 dark:border-violet-800/60 p-3 space-y-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="tpl-country" className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E1B4B] dark:text-violet-100">
+                <CountryFlag code={activeCountry.flagCode} className="w-4 h-3 rounded-[2px] shrink-0" />
+                <span>Target Country</span>
+              </label>
+              <select
+                id="tpl-country"
+                value={selectedCountry}
+                onChange={(e) => {
+                  const next = e.target.value as CountryCodeSlug;
+                  setSelectedCountry(next);
+                  const cfg = getCountryResumeConfig(next);
+                  if (cfg) setPaperSize(cfg.defaultPaper);
+                }}
+                className="rounded-lg border border-violet-200 dark:border-violet-700 bg-white dark:bg-[#191638] px-2.5 py-1 text-xs font-semibold text-[#1E1B4B] dark:text-white focus:border-[#6D28D9] focus:outline-none cursor-pointer"
+              >
+                {COUNTRY_RESUME_CONFIGS.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <p className="text-[11px] text-[#64748B] dark:text-violet-300/80 leading-relaxed">
+              {activeCountry.terminologyLabel} · {activeCountry.defaultPaper} · {activeCountry.defaultDateFormat}
+            </p>
+          </div>
 
           <div>
             <span className="block text-xs font-semibold text-[#1E1B4B] dark:text-slate-200 mb-2">

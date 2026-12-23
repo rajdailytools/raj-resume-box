@@ -29,7 +29,7 @@ const staticRoutes = [
   { loc: '/', priority: '1.0', changefreq: 'weekly' },
   { loc: '/tools', priority: '0.9', changefreq: 'weekly' },
   { loc: '/categories', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/countries', priority: '0.8', changefreq: 'monthly' },
+  { loc: '/guides', priority: '0.9', changefreq: 'weekly' },
   { loc: '/about', priority: '0.6', changefreq: 'monthly' },
   { loc: '/contact', priority: '0.6', changefreq: 'monthly' },
   { loc: '/privacy-policy', priority: '0.4', changefreq: 'yearly' },
@@ -50,11 +50,6 @@ const urls = [
     loc: `/category/${slug}`,
     priority: '0.8',
     changefreq: 'weekly',
-  })),
-  ...countrySlugs.map((slug) => ({
-    loc: `/country/${slug}/`,
-    priority: '0.8',
-    changefreq: 'monthly',
   })),
   ...toolSlugs.map((slug) => ({
     loc: `/tools/${slug}`,

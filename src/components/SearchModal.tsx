@@ -10,7 +10,7 @@ interface SearchModalProps {
   onClose: () => void;
 }
 
-const SUGGESTIONS = ['Resume Builder', 'ATS Checker', 'Cover Letter', 'Templates', 'Fresher', 'Interview', 'PDF', 'India'];
+const SUGGESTIONS = ['Resume Builder', 'ATS Checker', 'Cover Letter', 'Templates', 'Fresher', 'Interview', 'PDF', 'CV Maker'];
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   const [query, setQuery] = useState('');
@@ -77,7 +77,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search resume tools, categories, templates, or countries..."
+            placeholder="Search resume tools, categories, templates, or guides..."
             className="w-full bg-transparent text-sm sm:text-base text-[#1E1B4B] dark:text-white placeholder:text-[#64748B] focus:outline-none"
           />
           {query && (
@@ -145,7 +145,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                 No tools matched &ldquo;{query}&rdquo;
               </p>
               <p className="mt-1 text-sm text-[#64748B]">
-                Try searching for resume, CV, cover letter, ATS, skills, interview, PDF, or a country name.
+                Try searching for resume, CV, cover letter, ATS, skills, interview, or PDF.
               </p>
               <button
                 type="button"

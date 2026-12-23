@@ -13,7 +13,6 @@ import { CATEGORIES } from '../data/categories';
 import { COUNTRY_RESUME_CONFIGS } from '../features/resumeBuilder/countryConfigs';
 import { RESUME_PRESETS } from '../features/resumeBuilder/presets';
 import { CircularCategoryItem } from '../components/CircularCategoryItem';
-import { CountryFlag } from '../components/CountryFlag';
 import { ToolIcon } from '../components/ToolIcon';
 import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
 import { useSeo } from '../hooks/useSeo';
@@ -128,13 +127,13 @@ export function ResumeBuilderCategoryPage() {
                   <span>Open International Builder</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a
-                  href="#country-builders"
+                <Link
+                  to="/guides"
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold border border-violet-200 dark:border-violet-700 bg-white dark:bg-[#191638] text-[#1E1B4B] dark:text-white hover:border-[#6D28D9] transition"
                 >
                   <Globe className="w-4 h-4 text-[#6D28D9] dark:text-[#A78BFA]" />
-                  <span>Choose Country</span>
-                </a>
+                  <span>Explore Guides</span>
+                </Link>
               </div>
             </div>
 
@@ -306,49 +305,6 @@ export function ResumeBuilderCategoryPage() {
               })}
             </div>
           )}
-        </section>
-
-        {/* Country Selection Grid (All 10 Dedicated Resume Builder Routes) */}
-        <section
-          id="country-builders"
-          className="rounded-3xl bg-white dark:bg-[#191638] border border-violet-100 dark:border-violet-800/60 p-6 sm:p-8 shadow-soft-purple space-y-6"
-        >
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-            <div>
-              <p className="text-xs font-extrabold uppercase tracking-wider text-[#F97316]">
-                One Universal Engine · 10 Localized Guides
-              </p>
-              <h2 className="mt-1 text-2xl font-extrabold text-[#1E1B4B] dark:text-white">
-                Launch by Country Conventions
-              </h2>
-            </div>
-            <Link
-              to="/resume-builder"
-              className="text-sm font-bold text-[#6D28D9] dark:text-[#A78BFA] hover:underline whitespace-nowrap"
-            >
-              Or use global builder &rarr;
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
-            {COUNTRY_RESUME_CONFIGS.map((country) => (
-              <Link
-                key={country.slug}
-                to={country.routePath}
-                className="group p-4 rounded-2xl bg-[#F8F7FF] dark:bg-[#0F0D24] border border-violet-100 dark:border-violet-800/60 hover:border-[#6D28D9] transition-all flex flex-col items-center text-center gap-2"
-              >
-                <CountryFlag
-                  code={country.flagCode}
-                  className="w-10 h-7 rounded shadow-sm group-hover:scale-105 transition-transform"
-                />
-                <span className="text-sm font-extrabold text-[#1E1B4B] dark:text-white">
-                  {country.shortName}
-                </span>
-                <span className="text-[11px] font-medium text-[#64748B] dark:text-violet-300/80">
-                  {country.defaultPaper} · {country.defaultDateFormat}
-                </span>
-              </Link>
-            ))}
-          </div>
         </section>
 
         {/* Popular & Recently Added Strips */}

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { BrandLogo } from './BrandLogo';
 import { CATEGORIES } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
 import { getPopularTools, TOOLS } from '../data/tools';
 
 export function Footer() {
@@ -79,8 +78,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/countries" className="text-violet-200/85 hover:text-[#FDBA74] transition-colors">
-                  Tools by Country ({COUNTRIES.length})
+                <Link to="/guides" className="text-violet-200/85 hover:text-[#FDBA74] transition-colors">
+                  Guides &amp; Resources
                 </Link>
               </li>
               <li>
@@ -117,20 +116,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-violet-900/70 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-violet-300/75">
-          <span className="font-semibold text-violet-200">Country Pages:</span>
-          {COUNTRIES.map((country) => (
-            <Link
-              key={country.slug}
-              to={`/country/${country.slug}/`}
-              className="hover:text-[#FDBA74] transition-colors"
-            >
-              {country.shortName}
-            </Link>
-          ))}
-        </div>
-
-        <div className="mt-6 pt-6 border-t border-violet-900/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-violet-300/70">
+        <div className="mt-10 pt-6 border-t border-violet-900/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-violet-300/70">
           <p>
             &copy; {currentYear} RajResumeBox &middot; RajToolBox Network &middot; Raj Singh Sengar. All rights reserved.
           </p>
