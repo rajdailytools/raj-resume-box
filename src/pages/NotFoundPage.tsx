@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Compass } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
-import { getPopularTools } from '../data/tools';
+import { getPopularTools, TOOLS } from '../data/tools';
 import { ToolCard } from '../components/ToolCard';
 
 export function NotFoundPage() {
@@ -9,8 +9,8 @@ export function NotFoundPage() {
 
   useSeo({
     title: 'Page Not Found (404) | RajResumeBox',
-      description:
-      'The page you requested could not be found on RajResumeBox. Return to the homepage or explore all 29 free career and resume tools.',
+    description:
+      `The page you requested could not be found on RajResumeBox. Return to the homepage or explore all ${TOOLS.length} free career and resume tools.`,
     canonicalPath: '/404',
   });
 
@@ -40,7 +40,7 @@ export function NotFoundPage() {
           className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-bold border border-violet-200 dark:border-violet-800 bg-white dark:bg-[#191638] text-[#1E1B4B] dark:text-white hover:border-[#6D28D9]"
         >
           <Compass className="w-4 h-4" />
-          <span>Explore All 29 Tools</span>
+          <span>Explore All {TOOLS.length} Tools</span>
         </Link>
       </div>
 

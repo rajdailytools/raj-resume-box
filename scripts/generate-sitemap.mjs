@@ -39,6 +39,13 @@ const staticRoutes = [
 
 const urls = [
   ...staticRoutes,
+  { loc: '/resume-builder-tools', priority: '0.9', changefreq: 'weekly' },
+  { loc: '/resume-builder', priority: '1.0', changefreq: 'weekly' },
+  ...countrySlugs.map((slug) => ({
+    loc: `/${slug}/resume-builder`,
+    priority: '0.9',
+    changefreq: 'weekly',
+  })),
   ...categorySlugs.map((slug) => ({
     loc: `/category/${slug}`,
     priority: '0.8',

@@ -12,6 +12,10 @@ import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { DisclaimerPage, PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { ResumeBuilderCategoryPage } from './pages/ResumeBuilderCategoryPage';
+import { InternationalResumeBuilderPage } from './pages/InternationalResumeBuilderPage';
+import { CountryResumeBuilderPage } from './pages/CountryResumeBuilderPage';
+import { COUNTRY_RESUME_CONFIGS } from './features/resumeBuilder/countryConfigs';
 
 export default function App() {
   return (
@@ -19,6 +23,15 @@ export default function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="resume-builder-tools" element={<ResumeBuilderCategoryPage />} />
+          <Route path="resume-builder" element={<InternationalResumeBuilderPage />} />
+          {COUNTRY_RESUME_CONFIGS.map((c) => (
+            <Route
+              key={c.slug}
+              path={`${c.slug}/resume-builder`}
+              element={<CountryResumeBuilderPage countrySlug={c.slug} />}
+            />
+          ))}
           <Route path="tools" element={<AllToolsPage />} />
           <Route path="tools/:toolSlug" element={<ToolDetailPage />} />
           <Route path="categories" element={<CategoriesPage />} />

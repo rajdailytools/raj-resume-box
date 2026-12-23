@@ -24,7 +24,7 @@ export function AllToolsPage() {
   useSeo({
     title: `All ${TOOLS.length} Free Resume, CV & Career Tools | RajResumeBox`,
     description:
-      'Search and filter all 29 free browser-local resume builders, CV makers, cover letter generators, template customizers, ATS checkers, and interview tools on RajResumeBox.',
+      `Search and filter all ${TOOLS.length} free browser-local resume builders, CV makers, cover letter generators, template customizers, ATS checkers, and interview tools on RajResumeBox.`,
     canonicalPath: '/tools',
     breadcrumbs: [
       { name: 'Home', path: '/' },

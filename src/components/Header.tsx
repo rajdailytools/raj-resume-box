@@ -22,6 +22,7 @@ import { CountryFlag } from './CountryFlag';
 import { ToolIcon } from './ToolIcon';
 import { CATEGORIES } from '../data/categories';
 import { COUNTRIES } from '../data/countries';
+import { TOOLS } from '../data/tools';
 import { useFavorites } from '../hooks/useFavorites';
 import type { ThemeMode } from '../hooks/useTheme';
 
@@ -32,7 +33,7 @@ interface HeaderProps {
 }
 
 const QUICK_PILLS = [
-  { label: 'Resume Builder', to: '/category/resume-builder-tools', icon: FileText, color: 'text-[#6D28D9] bg-[#EDE9FE] dark:bg-[#6D28D9]/25 dark:text-[#C4B5FD]' },
+  { label: 'Resume Builder', to: '/resume-builder-tools', icon: FileText, color: 'text-[#6D28D9] bg-[#EDE9FE] dark:bg-[#6D28D9]/25 dark:text-[#C4B5FD]' },
   { label: 'CV Builder', to: '/category/cv-maker-tools', icon: BookOpen, color: 'text-[#7C3AED] bg-[#F3E8FF] dark:bg-[#7C3AED]/25 dark:text-[#DDD6FE]' },
   { label: 'Cover Letter', to: '/category/cover-letter-tools', icon: Mail, color: 'text-[#EA580C] bg-[#FFEDD5] dark:bg-[#F97316]/25 dark:text-[#FDBA74]' },
   { label: 'Job Tools', to: '/category/job-application-tools', icon: Briefcase, color: 'text-[#2563EB] bg-[#DBEAFE] dark:bg-[#2563EB]/25 dark:text-[#93C5FD]' },
@@ -245,7 +246,9 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
                 <ul className="space-y-1">
                   {[
                     { label: 'Home', to: '/' },
-                    { label: 'All 29 Tools', to: '/tools' },
+                    { label: 'Resume Builder Tools', to: '/resume-builder-tools' },
+                    { label: 'International Resume Builder', to: '/resume-builder' },
+                    { label: `All ${TOOLS.length} Tools`, to: '/tools' },
                     { label: 'All 15 Categories', to: '/categories' },
                     { label: 'Tools by Country', to: '/countries' },
                     { label: `Saved Tools (${savedCount})`, to: '/saved' },
@@ -348,7 +351,7 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
 
             <div className="p-4 border-t border-violet-100 dark:border-violet-900/50 shrink-0">
               <Link
-                to="/tools/resume-builder"
+                to="/resume-builder"
                 className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-full text-sm font-bold text-white bg-gradient-to-r from-[#FB923C] to-[#EA580C] shadow-orange-cta hover:brightness-105 transition"
               >
                 Build Your Resume

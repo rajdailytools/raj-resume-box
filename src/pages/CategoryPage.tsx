@@ -9,6 +9,7 @@ import { ToolIcon } from '../components/ToolIcon';
 import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
 import { useSeo } from '../hooks/useSeo';
 import { NotFoundPage } from './NotFoundPage';
+import { ResumeBuilderCategoryPage } from './ResumeBuilderCategoryPage';
 
 export function CategoryPage() {
   const { categorySlug } = useParams<{ categorySlug: string }>();
@@ -55,6 +56,10 @@ export function CategoryPage() {
 
   if (!category) {
     return <NotFoundPage />;
+  }
+
+  if (category.slug === 'resume-builder-tools') {
+    return <ResumeBuilderCategoryPage />;
   }
 
   return (

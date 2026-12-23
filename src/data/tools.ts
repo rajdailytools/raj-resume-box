@@ -1578,6 +1578,253 @@ export const TOOLS: ToolMeta[] = [
     ],
     relatedSlugs: ['resume-builder', 'resume-template-customizer', 'resume-format-generator', 'cover-letter-formatter'],
   },
+  {
+    id: 'professional-resume-builder',
+    slug: 'professional-resume-builder',
+    name: 'Professional Resume Builder',
+    shortDescription:
+      'Polished corporate preset emphasizing measurable achievements, clean career progression, and 8 selectable templates across 10 country standards.',
+    categorySlug: 'resume-builder-tools',
+    toolType: 'builder',
+    icon: 'Briefcase',
+    popular: true,
+    recentlyAdded: true,
+    countries: ALL_COUNTRIES,
+    keywords: ['professional resume', 'corporate resume', 'business resume', 'a4 resume', 'us letter resume'],
+    seoTitle: 'Free Professional Resume Builder Online – Corporate Templates | RajResumeBox',
+    seoDescription:
+      'Build a polished corporate resume online with RajResumeBox. Select country defaults, customize 8 templates, preview live, and download a selectable-text PDF free.',
+    howToUse: [
+      'Select your target country, language, and paper size (A4 or US Letter).',
+      'Add contact details, professional title, and LinkedIn profile URL.',
+      'Write a focused summary and add quantified work experience achievements.',
+      'Pick Professional, Executive, or Minimal template styling.',
+      'Preview live and download your print-ready PDF.',
+    ],
+    example: {
+      title: 'Corporate Operations Analyst Resume',
+      scenario: 'Preparing a crisp 1–2 page corporate resume for UK, US, or APAC employers.',
+      snippet:
+        'Operations Analyst Lead with 6 years improving SLA governance across SaaS accounts. Cut onboarding turnaround from 14 days to 6 days.',
+    },
+    benefits: [
+      'Balanced corporate typography tailored for business, finance, and consulting.',
+      'Supports 10 country defaults with zero loss of content when switching.',
+      'Real selectable-text PDF export without watermarks or login.',
+    ],
+    faqs: [
+      {
+        question: 'Is this powered by the same engine as the International Resume Builder?',
+        answer: 'Yes. It preloads the Professional preset with corporate-first section ordering and template styling.',
+      },
+    ],
+    relatedSlugs: ['resume-builder', 'experienced-resume-builder', 'cover-letter-generator', 'ats-resume-checker'],
+  },
+  {
+    id: 'student-resume-builder',
+    slug: 'student-resume-builder',
+    name: 'Student Resume Builder',
+    shortDescription:
+      'Education-first builder for undergraduates and college students highlighting coursework, clubs, volunteering, and projects.',
+    categorySlug: 'resume-builder-tools',
+    toolType: 'builder',
+    icon: 'BookOpen',
+    recentlyAdded: true,
+    countries: ALL_COUNTRIES,
+    keywords: ['student resume', 'college resume', 'undergraduate resume', 'university resume', 'first resume'],
+    seoTitle: 'Free Student Resume Builder – College & University Templates | RajResumeBox',
+    seoDescription:
+      'Create a clean 1-page student resume highlighting degree coursework, academic projects, volunteering, and skills with free PDF export on RajResumeBox.',
+    howToUse: [
+      'Choose your country and confirm Student preset in Step 1.',
+      'Enter contact details plus optional GitHub or portfolio link.',
+      'List your degree, expected graduation year, coursework, and GPA (optional).',
+      'Add campus clubs, volunteering, and 1–3 practical projects.',
+      'Download a crisp 1-page PDF ready for job fairs and internships.',
+    ],
+    example: {
+      title: 'Undergraduate Economics & Analytics Student',
+      scenario: 'Applying for campus research roles or part-time analyst positions.',
+      snippet:
+        'Junior-year Economics student with Python, Excel, and econometrics coursework seeking a summer analyst role.',
+    },
+    benefits: [
+      'Places Education and Projects cleanly above optional work history.',
+      'Encourages clean 1-page readability suited to campus hiring.',
+      'Includes built-in objective starters and action verb helpers.',
+    ],
+    faqs: [
+      {
+        question: 'Can I make a student resume with no work experience?',
+        answer: 'Yes. Simply skip Work Experience and highlight coursework, academic projects, volunteering, and clubs.',
+      },
+    ],
+    relatedSlugs: ['fresher-resume-builder', 'internship-resume-builder', 'career-objective-generator', 'resume-builder'],
+  },
+  {
+    id: 'executive-resume-builder',
+    slug: 'executive-resume-builder',
+    name: 'Executive Resume Builder',
+    shortDescription:
+      'Commanding leadership resume preset for Directors, VPs, and C-suite executives emphasizing P&L scope, governance, and global results.',
+    categorySlug: 'resume-builder-tools',
+    toolType: 'builder',
+    icon: 'Award',
+    recentlyAdded: true,
+    countries: ALL_COUNTRIES,
+    keywords: ['executive resume', 'vp resume', 'director resume', 'c-suite resume', 'leadership resume'],
+    seoTitle: 'Free Executive Resume Builder – Director, VP & Senior Templates | RajResumeBox',
+    seoDescription:
+      'Craft an authoritative executive resume highlighting P&L ownership, board reporting, and multi-region outcomes with free A4/Letter PDF export.',
+    howToUse: [
+      'Select your country and Executive preset.',
+      'Lead with a strategic summary quantifying team size, budget, and markets.',
+      'Detail leadership roles focusing on multi-quarter transformation outcomes.',
+      'Add board memberships, advisory roles, and speaking highlights under Additional Sections.',
+      'Export using the Executive or Classic editorial layout.',
+    ],
+    example: {
+      title: 'VP of Global Operations Summary',
+      scenario: 'Targeting regional VP or COO leadership positions.',
+      snippet:
+        'VP of Operations steering $120M+ APAC & EMEA budgets and 350+ staff; reduced annual operating spend by $18.4M.',
+    },
+    benefits: [
+      'Frames strategic leadership outcomes cleanly for executive search firms.',
+      'Dedicated Additional Sections support board and advisory appointments.',
+      'Private browser-local processing protects sensitive career data.',
+    ],
+    faqs: [
+      {
+        question: 'How long should an executive resume be?',
+        answer: 'Most executive resumes span 2 clean, well-structured pages focusing on the last 10–15 years of leadership scope.',
+      },
+    ],
+    relatedSlugs: ['experienced-resume-builder', 'professional-resume-builder', 'linkedin-headline-generator', 'resume-builder'],
+  },
+  {
+    id: 'academic-resume-builder',
+    slug: 'academic-resume-builder',
+    name: 'Academic Resume Builder',
+    shortDescription:
+      'Scholarly resume & CV preset prioritizing degrees, dissertations, peer-reviewed publications, grants, and university teaching.',
+    categorySlug: 'resume-builder-tools',
+    toolType: 'builder',
+    icon: 'Library',
+    recentlyAdded: true,
+    countries: ALL_COUNTRIES,
+    keywords: ['academic resume', 'research cv', 'phd resume', 'faculty resume', 'publications cv'],
+    seoTitle: 'Free Academic Resume & Research CV Builder | RajResumeBox',
+    seoDescription:
+      'Build a structured academic resume or research CV with education, publications, fellowships, and teaching experience. Free multi-page PDF export.',
+    howToUse: [
+      'Select your target country and Academic preset.',
+      'Add optional ORCID or Google Scholar links inside Personal Info.',
+      'Enter PhD/graduate degrees with dissertation titles and honors.',
+      'Add peer-reviewed publications, grants, and awards in Additional Sections.',
+      'Export a crisp multi-page serif Academic PDF.',
+    ],
+    example: {
+      title: 'Postdoctoral Fellow Research Profile',
+      scenario: 'Applying to university fellowships or international research labs.',
+      snippet:
+        'Computational biologist researching protein structure modeling; published 2 peer-reviewed manuscripts and supervised 3 PhD candidates.',
+    },
+    benefits: [
+      'Classic scholarly typography built for multi-page university dossiers.',
+      'Clean pagination with automatic page numbering on multi-page PDFs.',
+      'Supports optional German, French, and Japanese localized headings.',
+    ],
+    faqs: [
+      {
+        question: 'Does the Academic PDF support multiple pages?',
+        answer: 'Yes. The vector PDF generator adds clean page breaks and running page numbers automatically.',
+      },
+    ],
+    relatedSlugs: ['academic-cv-builder', 'cv-maker', 'resume-pdf-exporter', 'resume-builder'],
+  },
+  {
+    id: 'career-change-resume-builder',
+    slug: 'career-change-resume-builder',
+    name: 'Career Change Resume Builder',
+    shortDescription:
+      'Skills-forward preset connecting transferable strengths, transition projects, and new certifications to your target industry.',
+    categorySlug: 'resume-builder-tools',
+    toolType: 'builder',
+    icon: 'RefreshCw',
+    recentlyAdded: true,
+    countries: ALL_COUNTRIES,
+    keywords: ['career change resume', 'career pivot', 'transferable skills resume', 'hybrid resume'],
+    seoTitle: 'Free Career Change Resume Builder – Transferable Skills Layout | RajResumeBox',
+    seoDescription:
+      'Pivot smoothly into a new industry with a skills-first career change resume highlighting transferable strengths, projects, and certifications.',
+    howToUse: [
+      'Select Career Change preset to place Skills & Projects near the top.',
+      'Frame your summary around transferable strengths + new domain readiness.',
+      'Highlight relevant coursework, bootcamps, or portfolio case studies.',
+      'Reframe prior jobs using achievements relevant to your target function.',
+      'Download a clean PDF tailored to the new industry.',
+    ],
+    example: {
+      title: 'Customer Success to UX Research Pivot',
+      scenario: 'Connecting 6 years of customer interviewing to UX Research roles.',
+      snippet:
+        'Transitioning from B2B Customer Success into UX Research, pairing 60+ enterprise discovery interviews with hands-on usability studies.',
+    },
+    benefits: [
+      'Hybrid section ordering spotlights transferable skills and new projects first.',
+      'Built-in career-change summary templates save drafting time.',
+      'Zero lock-in—reorder sections freely via drag-and-drop.',
+    ],
+    faqs: [
+      {
+        question: 'What layout works best for career changers?',
+        answer: 'A hybrid (combination) order placing Summary, Skills, and Projects above reverse-chronological Work Experience works well for most career pivots.',
+      },
+    ],
+    relatedSlugs: ['resume-builder', 'resume-format-generator', 'professional-skills-matcher', 'cover-letter-generator'],
+  },
+  {
+    id: 'entry-level-resume-builder',
+    slug: 'entry-level-resume-builder',
+    name: 'Entry-Level Resume Builder',
+    shortDescription:
+      'Balanced 1-page format for early-career professionals (0–2 years experience) combining core skills, initial roles, and education.',
+    categorySlug: 'resume-builder-tools',
+    toolType: 'builder',
+    icon: 'UserCheck',
+    recentlyAdded: true,
+    countries: ALL_COUNTRIES,
+    keywords: ['entry level resume', 'junior resume', 'early career resume', '0-2 years resume'],
+    seoTitle: 'Free Entry-Level Resume Builder (0–2 Years Experience) | RajResumeBox',
+    seoDescription:
+      'Build a sharp 1-page entry-level resume balancing practical skills, first roles, certifications, and education with free PDF download.',
+    howToUse: [
+      'Confirm your target country and Entry-Level preset.',
+      'Add a short summary focused on tools, reliability, and measurable early wins.',
+      'List your first roles, traineeships, or freelance work with quantified bullets.',
+      'Keep your resume focused on one clean printable page.',
+      'Export selectable-text PDF or print directly.',
+    ],
+    example: {
+      title: 'Junior Marketing Associate Summary',
+      scenario: 'Applying for associate roles with 1–2 years of practical experience.',
+      snippet:
+        'Marketing associate with 1.5 years managing SEO content and GA4 reporting; lifted newsletter open rates from 24% to 33%.',
+    },
+    benefits: [
+      'Balanced spacing makes early-career experience look structured and complete.',
+      'Checklist flags missing metrics or contact fields before exporting.',
+      'Works seamlessly across Android, iPhone, tablet, and desktop browsers.',
+    ],
+    faqs: [
+      {
+        question: 'How is Entry-Level different from Fresher?',
+        answer: 'Fresher prioritizes Education and Projects for new graduates, while Entry-Level brings Skills and initial work experience higher up for candidates with 0–2 years on the job.',
+      },
+    ],
+    relatedSlugs: ['fresher-resume-builder', 'professional-resume-builder', 'ats-resume-checker', 'resume-builder'],
+  },
 ];
 
 export function getToolBySlug(slug: string): ToolMeta | undefined {

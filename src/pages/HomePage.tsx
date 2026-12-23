@@ -53,7 +53,7 @@ export function HomePage() {
   useSeo({
     title: 'RajResumeBox — Build Your Resume. Shape Your Future.',
     description:
-      'Build professional resumes, CVs, cover letters, and career documents with 29 free, privacy-focused online tools across 15 categories and 10 country formats.',
+      `Build professional resumes, CVs, cover letters, and career documents with ${TOOLS.length} free, privacy-focused online tools across 15 categories and 10 country formats.`,
     canonicalPath: '/',
   });
 

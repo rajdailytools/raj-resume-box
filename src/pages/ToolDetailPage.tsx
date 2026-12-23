@@ -9,6 +9,11 @@ const UniversalDocumentBuilder = lazy(() =>
     default: m.UniversalDocumentBuilder,
   }))
 );
+const ResumeBuilderEngine = lazy(() =>
+  import('../features/resumeBuilder/ResumeBuilderEngine').then((m) => ({
+    default: m.ResumeBuilderEngine,
+  }))
+);
 const CoverLetterTool = lazy(() =>
   import('../tools/CoverLetterTool').then((m) => ({ default: m.CoverLetterTool }))
 );
@@ -112,13 +117,25 @@ function ToolLoadingSkeleton() {
 function renderToolWorkspace(slug: string) {
   switch (slug) {
     case 'resume-builder':
-      return <UniversalDocumentBuilder key="resume" mode="resume" />;
+      return <ResumeBuilderEngine key="international" initialPreset="international" />;
+    case 'professional-resume-builder':
+      return <ResumeBuilderEngine key="professional" initialPreset="professional" />;
     case 'fresher-resume-builder':
-      return <UniversalDocumentBuilder key="fresher" mode="fresher" />;
+      return <ResumeBuilderEngine key="fresher" initialPreset="fresher" />;
     case 'experienced-resume-builder':
-      return <UniversalDocumentBuilder key="experienced" mode="experienced" />;
+      return <ResumeBuilderEngine key="experienced" initialPreset="experienced" />;
+    case 'student-resume-builder':
+      return <ResumeBuilderEngine key="student" initialPreset="student" />;
+    case 'executive-resume-builder':
+      return <ResumeBuilderEngine key="executive" initialPreset="executive" />;
+    case 'academic-resume-builder':
+      return <ResumeBuilderEngine key="academic" initialPreset="academic" />;
     case 'internship-resume-builder':
-      return <UniversalDocumentBuilder key="internship" mode="internship" />;
+      return <ResumeBuilderEngine key="internship" initialPreset="internship" />;
+    case 'career-change-resume-builder':
+      return <ResumeBuilderEngine key="career-change" initialPreset="career-change" />;
+    case 'entry-level-resume-builder':
+      return <ResumeBuilderEngine key="entry-level" initialPreset="entry-level" />;
     case 'cv-maker':
       return <UniversalDocumentBuilder key="cv" mode="cv" />;
     case 'academic-cv-builder':

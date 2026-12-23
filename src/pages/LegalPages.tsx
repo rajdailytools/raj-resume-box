@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
+import { TOOLS } from '../data/tools';
 
 interface LegalLayoutProps {
   title: string;
@@ -70,7 +71,7 @@ export function PrivacyPolicyPage() {
           1. Local Browser-First Processing
         </h2>
         <p className="text-[#64748B] dark:text-slate-300">
-          RajResumeBox is designed so that all 29 resume, CV, cover letter, ATS checking, formatting,
+          RajResumeBox is designed so that all {TOOLS.length} resume, CV, cover letter, ATS checking, formatting,
           planning, and career writing tools operate directly inside your web browser. Personal details
           you type into builders, as well as resume files you select inside the checkers, are processed
           locally in memory and are not transmitted to external servers by RajResumeBox.
