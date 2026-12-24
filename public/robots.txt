@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rajresumebox.online/sitemap.xml
+Sitemap: https://www.rajresumebox.online/sitemap.xml

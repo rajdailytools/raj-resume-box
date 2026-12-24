@@ -1,16 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ChevronRight } from 'lucide-react';
-import { COUNTRY_RESUME_CONFIGS } from '../features/resumeBuilder/countryConfigs';
 import { RESUME_PRESETS } from '../features/resumeBuilder/presets';
 import { ResumeBuilderEngine } from '../features/resumeBuilder/ResumeBuilderEngine';
 import { ResumeArticleSections } from '../features/resumeBuilder/ResumeArticleSections';
-import { CountryFlag } from '../components/CountryFlag';
 import { useSeo } from '../hooks/useSeo';
-import type { CountryCodeSlug, ResumePresetSlug } from '../features/resumeBuilder/types';
+import type { ResumePresetSlug } from '../features/resumeBuilder/types';
 
 export function InternationalResumeBuilderPage() {
-  const [selectedCountry, setSelectedCountry] = useState<CountryCodeSlug>('india');
   const [selectedPreset, setSelectedPreset] = useState<ResumePresetSlug>('international');
 
   useSeo({
@@ -74,27 +71,12 @@ export function InternationalResumeBuilderPage() {
             </button>
           </div>
 
-          {/* Quick Country & Preset Bar */}
-          <div className="mt-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div className="md:col-span-8 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-              {COUNTRY_RESUME_CONFIGS.map((country) => (
-                <button
-                  key={country.slug}
-                  type="button"
-                  onClick={() => setSelectedCountry(country.slug)}
-                  className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border whitespace-nowrap shrink-0 transition ${
-                    selectedCountry === country.slug
-                      ? 'bg-[#6D28D9] border-[#6D28D9] text-white shadow-purple-cta'
-                      : 'bg-white dark:bg-[#191638] border-violet-200 dark:border-violet-800 text-[#1E1B4B] dark:text-violet-100 hover:border-[#6D28D9]'
-                  }`}
-                >
-                  <CountryFlag code={country.flagCode} className="w-4 h-3 rounded-[2px]" />
-                  <span>{country.shortName}</span>
-                </button>
-              ))}
-            </div>
-
-            <div className="md:col-span-4 flex items-center gap-2">
+          {/* Quick Preset Bar (Country selection lives cleanly inside the Resume Builder toolbar & Step 1) */}
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-xs sm:text-sm font-medium text-[#64748B] dark:text-violet-300/85">
+              Select your target country inside the builder toolbar below to adjust paper size, date format, and regional guidelines.
+            </p>
+            <div className="flex items-center gap-2 min-w-[260px]">
               <label htmlFor="hero-preset" className="text-xs font-bold text-[#64748B] whitespace-nowrap">
                 Preset:
               </label>
@@ -118,9 +100,8 @@ export function InternationalResumeBuilderPage() {
       {/* Main Shared Core Resume Builder Engine */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <ResumeBuilderEngine
-          initialCountry={selectedCountry}
+          initialCountry="india"
           initialPreset={selectedPreset}
-          onActiveCountryChange={(slug) => setSelectedCountry(slug)}
         />
       </section>
 

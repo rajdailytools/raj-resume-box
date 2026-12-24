@@ -5,20 +5,35 @@ export interface BreadcrumbItem {
   path: string;
 }
 
+export interface FounderSchemaConfig {
+  name: string;
+  jobTitle: string;
+  education: string;
+  description: string;
+  imagePath: string;
+  email: string;
+  parentOrgName: string;
+  parentOrgUrl: string;
+  sameAs: string[];
+}
+
 export interface SeoConfig {
   title: string;
   description: string;
   canonicalPath: string;
+  ogType?: 'website' | 'profile' | 'article';
+  ogImage?: string;
   breadcrumbs?: BreadcrumbItem[];
   toolSchema?: {
     name: string;
     description: string;
     category: string;
   };
+  founderSchema?: FounderSchemaConfig;
   faqs?: Array<{ question: string; answer: string }>;
 }
 
-const SITE_ORIGIN = 'https://rajresumebox.online';
+export const SITE_ORIGIN = 'https://www.rajresumebox.online';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
@@ -42,18 +57,27 @@ function upsertLink(rel: string, href: string) {
 
 export function useSeo(config: SeoConfig) {
   useEffect(() => {
-    const canonicalUrl = `${SITE_ORIGIN}${config.canonicalPath === '/' ? '/' : config.canonicalPath}`;
+    const normalizedPath = config.canonicalPath === '/' ? '/' : config.canonicalPath;
+    const canonicalUrl = `${SITE_ORIGIN}${normalizedPath}`;
     document.title = config.title;
 
     upsertMeta('name', 'description', config.description);
+    upsertMeta('name', 'robots', 'index, follow');
     upsertMeta('property', 'og:title', config.title);
     upsertMeta('property', 'og:description', config.description);
     upsertMeta('property', 'og:url', canonicalUrl);
-    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:type', config.ogType || 'website');
     upsertMeta('property', 'og:site_name', 'RajResumeBox');
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', config.title);
     upsertMeta('name', 'twitter:description', config.description);
+    if (config.ogImage) {
+      const fullImg = config.ogImage.startsWith('http')
+        ? config.ogImage
+        : `${SITE_ORIGIN}${config.ogImage}`;
+      upsertMeta('property', 'og:image', fullImg);
+      upsertMeta('name', 'twitter:image', fullImg);
+    }
     upsertLink('canonical', canonicalUrl);
 
     const existingScript = document.getElementById('rajresumebox-page-schema');
@@ -72,6 +96,63 @@ export function useSeo(config: SeoConfig) {
           name: item.name,
           item: `${SITE_ORIGIN}${item.path}`,
         })),
+      });
+    }
+
+    if (config.founderSchema) {
+      const f = config.founderSchema;
+      const imageUrl = f.imagePath.startsWith('http') ? f.imagePath : `${SITE_ORIGIN}${f.imagePath}`;
+      const personId = `${canonicalUrl}#person`;
+      const parentOrgId = `${f.parentOrgUrl}#organization`;
+
+      graph.push({
+        '@type': 'Organization',
+        '@id': parentOrgId,
+        name: f.parentOrgName,
+        url: f.parentOrgUrl,
+        founder: { '@id': personId },
+      });
+
+      graph.push({
+        '@type': 'Organization',
+        '@id': `${SITE_ORIGIN}/#rajresumebox`,
+        name: 'RajResumeBox',
+        url: `${SITE_ORIGIN}/`,
+        parentOrganization: { '@id': parentOrgId },
+        founder: { '@id': personId },
+      });
+
+      graph.push({
+        '@type': 'WebSite',
+        '@id': `${SITE_ORIGIN}/#website-ref`,
+        name: 'RajResumeBox',
+        url: `${SITE_ORIGIN}/`,
+        publisher: { '@id': `${SITE_ORIGIN}/#rajresumebox` },
+      });
+
+      graph.push({
+        '@type': 'Person',
+        '@id': personId,
+        name: f.name,
+        jobTitle: f.jobTitle,
+        description: f.description,
+        image: imageUrl,
+        url: canonicalUrl,
+        email: `mailto:${f.email}`,
+        alumniOf: {
+          '@type': 'EducationalOccupationalCredential',
+          name: f.education,
+        },
+        worksFor: { '@id': parentOrgId },
+        sameAs: f.sameAs,
+      });
+
+      graph.push({
+        '@type': 'ProfilePage',
+        name: config.title,
+        url: canonicalUrl,
+        description: config.description,
+        mainEntity: { '@id': personId },
       });
     }
 
@@ -127,5 +208,15 @@ export function useSeo(config: SeoConfig) {
         script.remove();
       }
     };
-  }, [config.title, config.description, config.canonicalPath, config.breadcrumbs, config.toolSchema, config.faqs]);
+  }, [
+    config.title,
+    config.description,
+    config.canonicalPath,
+    config.ogType,
+    config.ogImage,
+    config.breadcrumbs,
+    config.toolSchema,
+    config.founderSchema,
+    config.faqs,
+  ]);
 }

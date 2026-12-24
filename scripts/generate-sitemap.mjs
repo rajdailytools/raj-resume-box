@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const SITE_ORIGIN = 'https://rajresumebox.online';
+const SITE_ORIGIN = 'https://www.rajresumebox.online';
 const rootDir = process.cwd();
 
 function extractSlugs(filePath, arrayStartMarker) {
@@ -30,7 +30,8 @@ const staticRoutes = [
   { loc: '/tools', priority: '0.9', changefreq: 'weekly' },
   { loc: '/categories', priority: '0.9', changefreq: 'weekly' },
   { loc: '/guides', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/about', priority: '0.6', changefreq: 'monthly' },
+  { loc: '/about', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/about-founder/', priority: '0.9', changefreq: 'monthly' },
   { loc: '/contact', priority: '0.6', changefreq: 'monthly' },
   { loc: '/privacy-policy', priority: '0.4', changefreq: 'yearly' },
   { loc: '/disclaimer', priority: '0.4', changefreq: 'yearly' },

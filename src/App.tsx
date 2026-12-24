@@ -8,6 +8,7 @@ import { GuidesPage } from './pages/GuidesPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
 import { AboutPage } from './pages/AboutPage';
+import { AboutFounderPage } from './pages/AboutFounderPage';
 import { ContactPage } from './pages/ContactPage';
 import { DisclaimerPage, PrivacyPolicyPage, TermsPage } from './pages/LegalPages';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="country/:countrySlug" element={<Navigate to="/resume-builder" replace />} />
           <Route path="saved" element={<SavedToolsPage />} />
           <Route path="about" element={<AboutPage />} />
+          <Route path="about-founder" element={<AboutFounderPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="disclaimer" element={<DisclaimerPage />} />

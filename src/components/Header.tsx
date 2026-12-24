@@ -4,7 +4,10 @@ import {
   Briefcase,
   ChevronRight,
   FileText,
+  BookOpen,
   Heart,
+  Home,
+  Info,
   Layers,
   LayoutGrid,
   Mail,
@@ -13,7 +16,8 @@ import {
   Search,
   Sun,
   TrendingUp,
-  BookOpen,
+  User,
+  Wrench,
   X,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
@@ -85,43 +89,29 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <nav aria-label="Quick desktop links" className="hidden lg:flex items-center gap-1 ml-2">
-              <NavLink
-                to="/tools"
-                className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
-                    isActive
-                      ? 'bg-[#EDE9FE] text-[#6D28D9] dark:bg-[#6D28D9]/25 dark:text-[#C4B5FD]'
-                      : 'text-[#64748B] dark:text-violet-200/80 hover:text-[#6D28D9] hover:bg-[#F5F3FF] dark:hover:bg-white/5'
-                  }`
-                }
-              >
-                All Tools
-              </NavLink>
-              <NavLink
-                to="/categories"
-                className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
-                    isActive
-                      ? 'bg-[#EDE9FE] text-[#6D28D9] dark:bg-[#6D28D9]/25 dark:text-[#C4B5FD]'
-                      : 'text-[#64748B] dark:text-violet-200/80 hover:text-[#6D28D9] hover:bg-[#F5F3FF] dark:hover:bg-white/5'
-                  }`
-                }
-              >
-                Categories
-              </NavLink>
-              <NavLink
-                to="/guides"
-                className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
-                    isActive
-                      ? 'bg-[#EDE9FE] text-[#6D28D9] dark:bg-[#6D28D9]/25 dark:text-[#C4B5FD]'
-                      : 'text-[#64748B] dark:text-violet-200/80 hover:text-[#6D28D9] hover:bg-[#F5F3FF] dark:hover:bg-white/5'
-                  }`
-                }
-              >
-                Guides
-              </NavLink>
+            <nav aria-label="Main desktop navigation" className="hidden lg:flex items-center gap-0.5 ml-1">
+              {[
+                { label: 'Home', to: '/', end: true },
+                { label: 'Tools', to: '/tools', end: false },
+                { label: 'Categories', to: '/categories', end: false },
+                { label: 'Guides', to: '/guides', end: false },
+                { label: 'About', to: '/about', end: false },
+              ].map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.end}
+                  className={({ isActive }) =>
+                    `px-2.5 py-1.5 rounded-full text-xs font-semibold transition-colors whitespace-nowrap ${
+                      isActive
+                        ? 'bg-[#EDE9FE] text-[#6D28D9] dark:bg-[#6D28D9]/25 dark:text-[#C4B5FD]'
+                        : 'text-[#64748B] dark:text-violet-200/80 hover:text-[#6D28D9] hover:bg-[#F5F3FF] dark:hover:bg-white/5'
+                    }`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              ))}
             </nav>
           </div>
 
@@ -242,31 +232,37 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
                 </p>
                 <ul className="space-y-1">
                   {[
-                    { label: 'Home', to: '/' },
-                    { label: 'Resume Builder Tools', to: '/resume-builder-tools' },
-                    { label: 'International Resume Builder', to: '/resume-builder' },
-                    { label: `All ${TOOLS.length} Tools`, to: '/tools' },
-                    { label: 'All 15 Categories', to: '/categories' },
-                    { label: 'Guides', to: '/guides' },
-                    { label: `Saved Tools (${savedCount})`, to: '/saved' },
-                  ].map((item) => (
-                    <li key={item.to}>
-                      <NavLink
-                        to={item.to}
-                        end={item.to === '/'}
-                        className={({ isActive }) =>
-                          `flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
-                            isActive
-                              ? 'bg-[#EDE9FE] text-[#6D28D9] dark:bg-[#6D28D9]/30 dark:text-[#DDD6FE]'
-                              : 'text-[#1E1B4B] dark:text-violet-100 hover:bg-[#F8F7FF] dark:hover:bg-white/5'
-                          }`
-                        }
-                      >
-                        <span>{item.label}</span>
-                        <ChevronRight className="w-4 h-4 opacity-50" />
-                      </NavLink>
-                    </li>
-                  ))}
+                    { label: 'Home', to: '/', icon: Home },
+                    { label: `Tools (${TOOLS.length})`, to: '/tools', icon: Wrench },
+                    { label: 'Categories', to: '/categories', icon: LayoutGrid },
+                    { label: 'Guides', to: '/guides', icon: BookOpen },
+                    { label: 'About', to: '/about', icon: Info },
+                    { label: `Saved Tools (${savedCount})`, to: '/saved', icon: Heart },
+                    { label: 'About the Founder', to: '/about-founder/', icon: User },
+                  ].map((item) => {
+                    const ItemIcon = item.icon;
+                    return (
+                      <li key={item.to}>
+                        <NavLink
+                          to={item.to}
+                          end={item.to === '/'}
+                          className={({ isActive }) =>
+                            `flex items-center justify-between px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
+                              isActive
+                                ? 'bg-[#EDE9FE] text-[#6D28D9] dark:bg-[#6D28D9]/30 dark:text-[#DDD6FE]'
+                                : 'text-[#1E1B4B] dark:text-violet-100 hover:bg-[#F8F7FF] dark:hover:bg-white/5'
+                            }`
+                          }
+                        >
+                          <span className="inline-flex items-center gap-2.5">
+                            <ItemIcon className="w-4 h-4 text-[#6D28D9] dark:text-[#A78BFA]" />
+                            <span>{item.label}</span>
+                          </span>
+                          <ChevronRight className="w-4 h-4 opacity-50" />
+                        </NavLink>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
@@ -303,7 +299,7 @@ export function Header({ theme, onToggleTheme, onOpenSearch }: HeaderProps) {
 
               <div className="pt-4 border-t border-violet-100 dark:border-violet-900/50 space-y-1">
                 {[
-                  { label: 'About Us', to: '/about' },
+                  { label: 'Resume Builder Tools', to: '/resume-builder-tools' },
                   { label: 'Contact', to: '/contact' },
                   { label: 'Privacy Policy', to: '/privacy-policy' },
                   { label: 'Terms & Conditions', to: '/terms-and-conditions' },

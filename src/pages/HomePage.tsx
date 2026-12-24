@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { CategoryCarousel } from '../components/CategoryCarousel';
 import { HeroIllustration3D } from '../components/HeroIllustration3D';
+import { NetworkDirectory } from '../components/NetworkDirectory';
 import { ToolCard } from '../components/ToolCard';
 import { AdsterraBanner300x250 } from '../components/ads/AdsterraBanner300x250';
 import { AdsterraBanner320x50 } from '../components/ads/AdsterraBanner320x50';
@@ -49,9 +50,9 @@ export function HomePage() {
   const recentTools = getRecentlyAddedTools().slice(0, 4);
 
   useSeo({
-    title: 'RajResumeBox — Build Your Resume. Shape Your Future.',
+    title: 'RajResumeBox — Build Your Resume. Showcase Your Skills. Advance Your Career.',
     description:
-      `Build professional resumes, CVs, cover letters, and career documents with ${TOOLS.length} free, privacy-focused online tools across 15 categories with built-in international formatting.`,
+      `Build professional resumes, CVs, cover letters, and career documents with ${TOOLS.length} free, privacy-focused online tools across 15 categories — part of the RajToolBox Network.`,
     canonicalPath: '/',
   });
 
@@ -81,7 +82,7 @@ export function HomePage() {
               </h1>
 
               <p className="text-sm sm:text-base font-medium text-[#475569] dark:text-violet-200/85 max-w-md leading-relaxed">
-                Build Your Resume. Shape Your Future. Create a professional resume, CV, cover letter, and manage your job &amp; career needs — all in one browser-local workspace.
+                Build Your Resume. Showcase Your Skills. Advance Your Career. Create a professional resume, CV, cover letter, and manage your job &amp; career needs — all in one browser-local workspace.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -395,6 +396,9 @@ export function HomePage() {
             ))}
           </div>
         </section>
+
+        {/* 11B. EXPLORE THE RAJTOOLBOX NETWORK (26 Official Platforms) */}
+        <NetworkDirectory />
 
         {/* 12. PRIVACY HIGHLIGHT */}
         <section className="rounded-3xl bg-[#EDE9FE]/65 dark:bg-[#191638] border border-violet-200/80 dark:border-violet-800/70 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center gap-5">
